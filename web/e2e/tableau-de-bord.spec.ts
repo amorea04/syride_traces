@@ -44,20 +44,29 @@ test.describe('tableau de bord', () => {
   test('un clic sur une barre du graphique Répartitions (axe pilote) ajoute le filtre', async ({ page }) => {
     await page.goto('/');
     const section = page.locator('#repartitions');
+    // Les sections différées (6.3) se montent à un moment variable et décalent la page : on attend celles qui précèdent
+    // le graphique, sinon le menu se referme ou le graphique finit hors de l'écran.
+    for (const id of ['caracteristiques', 'evolution', 'repartitions']) {
+      // Nouvel essai si le repère est remplacé par la section pendant le défilement.
+      await expect(async () => {
+        await page.locator(`#${id}`).scrollIntoViewIfNeeded({ timeout: 1_000 });
+        await expect(page.locator(`#${id}[data-deferred]`)).toHaveCount(0, { timeout: 2_000 });
+      }).toPass({ timeout: 10_000 });
+    }
     await section.scrollIntoViewIfNeeded();
     await page.getByRole('textbox', { name: 'Axe' }).click();
     await page.getByRole('option', { name: 'Pilote', exact: true }).click();
     const canvas = section.locator('canvas').first();
     await expect(canvas).toBeVisible();
     await expect(section.getByRole('img', { name: /par pilote/ })).toBeVisible();
-    const box = (await canvas.boundingBox())!;
     // Pas d'instance ECharts accessible depuis la page (le bundle n'expose rien) : on fait un vrai clic sur le canvas.
     // Barres horizontales ; la première (3 pilotes dans 180 px) est centrée vers y = 33 px. Un déplacement préalable
     // est nécessaire pour que zrender repère l'élément survolé avant le clic.
+    // Positions relatives au canvas : Playwright le ramène à l'écran et le remesure à chaque essai.
     await expect(async () => {
-      await page.mouse.move(box.x + 300, box.y + 30);
-      await page.mouse.move(box.x + 305, box.y + 33);
-      await page.mouse.click(box.x + 305, box.y + 33);
+      await canvas.hover({ position: { x: 300, y: 30 }, timeout: 1_000 });
+      await canvas.hover({ position: { x: 305, y: 33 }, timeout: 1_000 });
+      await canvas.click({ position: { x: 305, y: 33 }, timeout: 1_000 });
       await expect(page).toHaveURL(/[?&]pilote=/, { timeout: 500 });
     }).toPass({ timeout: 8_000 });
     await expect.poll(() => countText(page)).not.toBe(`${total} vols`);
