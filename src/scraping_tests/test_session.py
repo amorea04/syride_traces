@@ -40,13 +40,14 @@ class Session:
         self.links = parsed_links if links is None else links
         self.track = parsed_track if track == "auto" else track
         self.download_error = download_error
-        self.reads, self.downloads = [], []
+        self.reads, self.downloads, self.read_kwargs = [], [], []
         monkeypatch.setattr(scraper, "read_flight_sheet", self.read)
         monkeypatch.setattr(scraper, "download_trace_via_browser", self.download)
         monkeypatch.setattr(browser_session.time, "sleep", lambda s: None)
 
     def read(self, driver, pilote, trace, *args, **kwargs):
         self.reads.append((pilote, trace))
+        self.read_kwargs.append(kwargs)
         return self.sheet, self.links, self.track, self.html, 0
 
     def download(self, **kwargs):
@@ -785,3 +786,75 @@ def test_sans_plafond_la_passe_connectee_lit_tout_avant_la_passe_2(tmp_path, mon
     result = run_session(tmp_path)    # max_sheets None
     assert [r[0] for r in win.reads()] == [1, 1, 1, 2]
     assert result["sheets_used"] == 4 and result["pending"] == 0 and result["stopped"] is None
+
+
+# ------------------------ Fiche sans section « Télécharger » (compte non propriétaire) ------------------------
+
+NO_LINKS = {"gpx": None, "igc": None, "kml": None}
+
+
+def _sheet_without_links(sheet_recent):
+    return dict(parse_flight_sheet_full(sheet_recent)[0], adresse_zip=None)
+
+
+def test_fiche_avec_trace_sans_aucun_lien_fenetre_connectee_leve_not_owner(tmp_path, monkeypatch,
+                                                                         sheet_recent):
+    """Syride réserve les téléchargements au propriétaire du vol : une fiche avec trace mais sans
+    aucun lien, lue pour télécharger, signale un compte non reconnu, pas un vol « sans lien »."""
+    Session(monkeypatch, sheet_recent, sheet=_sheet_without_links(sheet_recent), links=dict(NO_LINKS))
+    with pytest.raises(scraper.NotOwnerError):
+        run(tmp_path, files=("gpx", "igc"), need_gpx=False, need_igc=True, need_info=False)
+    assert raw_path(tmp_path).exists()                    # la fiche brute est gardée quand même
+
+
+def test_fiche_sans_aucun_lien_sans_telechargement_autorise_reste_info_only(tmp_path, monkeypatch,
+                                                                           sheet_recent):
+    Session(monkeypatch, sheet_recent, sheet=_sheet_without_links(sheet_recent), links=dict(NO_LINKS))
+    status, _ = run(tmp_path, files=("gpx", "igc"), need_gpx=False, allow_download=False)
+    assert status == "info_only"
+
+
+def test_compte_non_proprietaire_ne_marque_pas_sans_lien(tmp_path, monkeypatch, sheet_recent, capsys):
+    session = Session(monkeypatch, sheet_recent, sheet=_sheet_without_links(sheet_recent),
+                      links=dict(NO_LINKS))
+    win = Windows(monkeypatch, session)
+    monkeypatch.setattr(flights_db, "mark_no_link",
+                        lambda *a, **k: pytest.fail("mark_no_link ne doit pas être appelé"))
+    make_flight(tmp_path, "10", pilot=PILOT)
+    make_flight(tmp_path, "9", pilot=PILOT)
+    make_flight(tmp_path, "11", pilot=AUTRE)
+    result = run_session(tmp_path)
+    out = capsys.readouterr().out
+    assert session.downloads == []
+    # Une seule fiche lue dans la fenêtre connectée : l'arrêt est immédiat
+    assert [r for r in win.reads() if r[0] == 1] == [(1, PILOT, "10")]
+    assert "propriétaire" in out and "SYRIDE_EMAIL" in out
+    assert result["stopped"] is None and result["pending"] == 0
+    assert result["pending_downloads"] >= 1
+
+
+# ------------------------ Sans connexion : aucune recherche de lien ------------------------
+
+
+def test_sans_connexion_fiche_sans_trace_ni_lien_n_est_pas_nolink(tmp_path, monkeypatch, sheet_recent):
+    """Sans connexion, Syride n'affiche jamais de lien : leur absence ne prouve rien."""
+    Session(monkeypatch, sheet_recent, sheet=_sheet_without_links(sheet_recent), links=dict(NO_LINKS),
+            track=None)
+    assert run(tmp_path, files=(), allow_download=False)[0] == "ok"
+    assert run(tmp_path, nav="3766575", files=("gpx", "igc"), allow_download=False)[0] == "info_only"
+
+
+def test_sans_connexion_la_fiche_est_lue_sans_chercher_de_lien(tmp_path, monkeypatch, sheet_recent):
+    session = Session(monkeypatch, sheet_recent)
+    run(tmp_path, files=(), allow_download=False)
+    run(tmp_path, nav="3766575", files=("gpx", "igc"))
+    assert [k.get("look_for_links", True) for k in session.read_kwargs] == [False, True]
+
+
+def test_read_flight_sheet_sans_recherche_de_lien_n_affiche_rien(monkeypatch, sheet_recent, capsys):
+    html = sheet_recent.replace("downloadFlightFile", "x").replace("type=", "t=")
+    monkeypatch.setattr(scraper, "_read_flight_iframe", lambda *a, **k: html)
+    scraper.read_flight_sheet(None, PILOT, NUM, look_for_links=False)
+    assert "lien" not in capsys.readouterr().out
+    scraper.read_flight_sheet(None, PILOT, NUM)
+    assert "aucun lien de téléchargement" in capsys.readouterr().out
