@@ -224,9 +224,9 @@ def sync_pilot_list(conn, transport, path: str, pilot: str, dry_run: bool = Fals
 # ------------------------ Phase 2 : complétion d'un vol ------------------------
 
 
-def _read_sheet(driver, pilot, nav, budget):
+def _read_sheet(driver, pilot, nav, budget, look_for_links=True):
     budget.consume()
-    return scraper.read_flight_sheet(driver, pilot, nav)
+    return scraper.read_flight_sheet(driver, pilot, nav, look_for_links=look_for_links)
 
 
 def _download_one(driver, repertoire_pilote, pilot, nav, link, download_dir, ext, budget,
@@ -294,7 +294,9 @@ def process_flight(driver, download_dir, path, pilot, nav, data_nav, budget,
     """
     repertoire_pilote = os.path.join(path, pilot)
 
-    sheet, links, track, html, n_limits = _read_sheet(driver, pilot, nav, budget)
+    # Sans téléchargement autorisé (fenêtre sans connexion), les liens ne sont jamais cherchés
+    sheet, links, track, html, n_limits = _read_sheet(driver, pilot, nav, budget,
+                                                      look_for_links=allow_download)
 
     if need_raw and html:
         scraper.save_sheet_raw(repertoire_pilote, nav, html)
@@ -307,20 +309,29 @@ def process_flight(driver, download_dir, path, pilot, nav, data_nav, budget,
         data_nav.pop("adresse_zip", None)
         scraper.save_flight_data(main_repertoire=repertoire_pilote, flight_data=data_nav)
 
+    want_gpx = need_gpx and "gpx" in files
+    want_igc = need_igc and "igc" in files
+
+    # Sans connexion (ou téléchargements bloqués) : on ne cherche AUCUN lien. Syride ne les affiche
+    # qu'au propriétaire du vol connecté : leur absence ici ne dit rien du vol.
+    if not allow_download:
+        return ("info_only" if (want_gpx or want_igc) else "ok"), n_limits
+
+    # Trace présente mais AUCUN lien alors qu'on vient télécharger : Syride réserve les liens au
+    # propriétaire du vol, la fenêtre n'est donc pas reconnue comme lui. Ce n'est pas un vol
+    # « sans lien » : on le signale au lieu de le marquer.
+    if ((want_gpx or want_igc) and track is not None
+            and sheet["adresse_zip"] is None and not any(links.values())):
+        raise scraper.NotOwnerError(f"trace {nav} : fiche sans section « Télécharger »")
+
     # Ni trace dans la fiche ni lien GPX : rien à tirer de ce vol, on ne le retente plus.
     # Un GPX voulu mais sans lien n'est pas retenté non plus (comportement historique).
     no_gpx_link = sheet["adresse_zip"] is None
     if no_gpx_link and (track is None or need_gpx):
         return "nolink", n_limits
 
-    want_gpx = need_gpx and "gpx" in files
-    want_igc = need_igc and "igc" in files
     if not (want_gpx or want_igc):
         return "ok", n_limits
-
-    # Limite quotidienne de téléchargement déjà atteinte : la fiche a servi à compléter le JSON
-    if not allow_download:
-        return "info_only", n_limits
 
     # Téléchargements IMMÉDIATS : les liens signés expirent vite
     try:
@@ -746,6 +757,18 @@ def process_pilots(path: str, pilots: list, scroll: int = -1, do_scrape: bool = 
                               f"{pending} vol(s) restent à compléter.", flush=True)
                         loop["stop"] = True
                         return [], []
+                    except scraper.NotOwnerError:
+                        # Fiche lue et enregistrée, mais pas de liens : le compte connecté n'est pas
+                        # le propriétaire. Les vols suivants sont lus sans connexion (infos seules).
+                        loop["processed"] += 1
+                        pending_downloads += 1
+                        counts[3] += 1
+                        loop["not_owner"] = True
+                        print("\nFiche sans section « Télécharger » : Syride réserve les "
+                              "téléchargements au propriétaire du vol, et la fenêtre connectée n'est "
+                              "pas reconnue comme lui. Vérifie SYRIDE_EMAIL / SYRIDE_PASSWORD dans "
+                              ".env. Aucun vol n'est marqué « sans lien ».", flush=True)
+                        return items[pos + 1:], []
                     except Exception:
                         print("", "\n", traceback.format_exc())
                         print(f"Trace {nav} non complétée (informations conservées).")
@@ -804,6 +827,9 @@ def process_pilots(path: str, pilots: list, scroll: int = -1, do_scrape: bool = 
                         logged_in = open_window(True)
                         if logged_in:
                             carried, reserved = run_pass([ctx["driver"]], connected_items, True)
+                            if loop.get("not_owner"):
+                                switched, carried = carried, []
+                                switch_reason = "compte non propriétaire"
                         else:
                             switched = connected_items
                             switch_reason = "connexion non confirmée"

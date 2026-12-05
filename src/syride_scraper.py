@@ -65,6 +65,14 @@ class TurnstileTimeoutError(Exception):
     """Le défi Turnstile n'a pas été validé par l'humain dans le délai maximal."""
 
 
+class NotOwnerError(Exception):
+    """
+    La fiche a une trace mais aucun lien de téléchargement : depuis le 30/11/2026, Syride réserve
+    la section « Télécharger » au propriétaire du vol. La fenêtre n'est donc pas connectée avec
+    le compte du pilote (identifiants du .env, session expirée) : le vol n'est PAS « sans lien ».
+    """
+
+
 class LinkExpiredError(Exception):
     """Le lien de téléchargement signé a expiré (page « EXPIRED »)."""
 
@@ -487,6 +495,7 @@ def read_flight_sheet(
     trace: str,
     base_url: str = "https://www.syride.com/fr/pilotes/",
     rate_limit_waits=(120, 120, 300),
+    look_for_links: bool = True,
 ):
     """
     Lit la fiche d'UN vol et retourne (sheet, links, track, html, nb_limites_rencontrees) :
@@ -502,6 +511,9 @@ def read_flight_sheet(
     Si Syride affiche « Trop de fiches de vol consultées », attend (rate_limit_waits, en
     secondes) puis réessaie. Si la limite persiste après toutes les attentes, lève
     RateLimitError. Si la limite QUOTIDIENNE est atteinte, lève DailyLimitError tout de suite.
+
+    look_for_links=False (fenêtre sans connexion) : Syride n'affiche les liens qu'au propriétaire
+    du vol connecté ; leur absence n'est alors pas signalée.
     """
     n_rate_limits = 0
     html = None
@@ -525,7 +537,7 @@ def read_flight_sheet(
 
     sheet, links, track = parse_flight_sheet_full(html)
 
-    if sheet["adresse_zip"] is None:
+    if look_for_links and sheet["adresse_zip"] is None:
         print(f"\n[Trace {trace}] Fiche lue mais aucun lien de téléchargement trouvé "
               f"({len(html)} caractères).", flush=True)
 
