@@ -372,10 +372,15 @@ def _blocked_reason(exc, budget) -> str:
     return "La limite par minute de Syride persiste malgré les pauses."
 
 
-def _igc_note(fill_igc: bool, files) -> str:
-    """Précision du bilan « sans IGC » selon le profil de fichiers du pilote."""
+def _igc_note(fill_igc: bool, files, account: bool = False) -> str:
+    """
+    Précision du bilan « sans IGC » selon les fichiers téléchargés pour le pilote (`files`) et
+    s'il est le pilote du compte Syride (`account`), seul autorisé à télécharger ses fichiers.
+    """
+    if not account:
+        return " (non téléchargés : fichiers réservés au pilote du compte)"
     if "igc" not in files:
-        return " (profil sans IGC : non téléchargés)"
+        return " (non téléchargés : IGC exclu par --files)"
     if fill_igc:
         return ""
     return " (récupérés à la visite de la fiche ; sans --fill-igc, pas de visite pour eux seuls)"
@@ -612,7 +617,7 @@ def process_pilots(path: str, pilots: list, do_scrape: bool = True,
             st = flights_db.summary(conn, path, pilot)
             print(f"{pilot} : {st['total']} dossier(s) de vol lu(s), {st['syride']} vol(s) Syride | "
                   f"sans GPX : {st['no_gpx']} | sans infos de fiche : {st['no_sheet']} | "
-                  f"sans IGC : {st['no_igc']}{_igc_note(fill_igc, files_by_pilot.get(pilot) or ())} | "
+                  f"sans IGC : {st['no_igc']}{_igc_note(fill_igc, files_by_pilot.get(pilot) or (), pilot == params.PILOTE_DU_COMPTE)} | "
                   f"sans fiche brute : {st['no_raw']} | "
                   f"sans lien, ignorés : {st['no_link']} | "
                   f"disparus de Syride, ignorés : {st['absent']}")

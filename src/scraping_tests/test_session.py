@@ -488,12 +488,14 @@ def test_dry_run_sans_base_existante_n_en_cree_pas(tmp_path, monkeypatch):
 # ------------------------ Bilan : libellé « sans IGC » et file ------------------------
 
 
-def test_libelle_sans_igc_selon_le_profil():
+def test_libelle_sans_igc_selon_le_pilote():
     note = browser_session._igc_note
-    assert note(False, ("gpx",)) == " (profil sans IGC : non téléchargés)"
-    assert note(True, ("gpx",)) == " (profil sans IGC : non téléchargés)"
-    assert note(True, ("gpx", "igc")) == ""
-    assert "récupérés à la visite de la fiche" in note(False, ("gpx", "igc"))
+    reserve = " (non téléchargés : fichiers réservés au pilote du compte)"
+    assert note(False, ()) == reserve and note(True, ()) == reserve
+    assert note(False, ("gpx",), account=True) == " (non téléchargés : IGC exclu par --files)"
+    assert note(False, (), account=True) == " (non téléchargés : IGC exclu par --files)"
+    assert note(True, ("gpx", "igc"), account=True) == ""
+    assert "récupérés à la visite de la fiche" in note(False, ("gpx", "igc"), account=True)
 
 
 def test_flight_kind_ignore_l_igc_sans_fill_igc():
