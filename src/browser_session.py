@@ -614,7 +614,8 @@ def process_pilots(path: str, pilots: list, scroll: int = -1, do_scrape: bool = 
                   f"sans GPX : {st['no_gpx']} | sans infos de fiche : {st['no_sheet']} | "
                   f"sans IGC : {st['no_igc']}{_igc_note(fill_igc, files_by_pilot.get(pilot) or ())} | "
                   f"sans fiche brute : {st['no_raw']} | "
-                  f"sans lien, ignorés : {st['no_link']}")
+                  f"sans lien, ignorés : {st['no_link']} | "
+                  f"disparus de Syride, ignorés : {st['absent']}")
             if st["orphans"]:
                 print(f"   Attention : {len(st['orphans'])} dossier(s) sans JSON ignoré(s) "
                       f"(ex. {', '.join(sorted(st['orphans'])[:5])}). Un lancement avec scraping "
@@ -623,7 +624,8 @@ def process_pilots(path: str, pilots: list, scroll: int = -1, do_scrape: bool = 
         queue = [] if reparse else flights_db.get_global_queue(
             conn, pilots, fill_igc=fill_igc, tasks=tasks,
             files_by_pilot=files_by_pilot, backfill_raw=backfill_raw,
-            raw_backfill_since_year=params.RATTRAPAGE_BRUTE_DEPUIS_ANNEE)
+            raw_backfill_since_year=params.RATTRAPAGE_BRUTE_DEPUIS_ANNEE,
+            ignored_nums=getattr(params, "VOLS_IGNORES", ()))
 
         if reparse:
             pass

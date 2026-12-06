@@ -417,6 +417,28 @@ def test_file_modes_et_no_link(tmp_path, conn):
     assert flights_db.get_global_queue(conn, []) == []
 
 
+def test_file_ignore_les_vols_absents_de_syride(tmp_path, conn):
+    # Un vol disparu de Syride (absent de la dernière liste complète) n'a plus de fiche à lire :
+    # il reste en base mais ne repasse plus dans la file, quel que soit le travail manquant.
+    build_queue_fixture(tmp_path, conn)
+    conn.execute("UPDATE flights SET syride_status='absent' WHERE num IN ('10', '20')")
+    fbp = {PILOT: ("gpx",)}
+    assert nums(flights_db.get_global_queue(conn, [PILOT], files_by_pilot=fbp)) == ["50", "40"]
+    assert nums(flights_db.get_global_queue(conn, [PILOT])) == ["50"]
+    # réapparu sur Syride : de nouveau en file
+    conn.execute("UPDATE flights SET syride_status='present' WHERE num='20'")
+    assert nums(flights_db.get_global_queue(conn, [PILOT], files_by_pilot=fbp)) == ["50", "40", "20"]
+
+
+def test_file_ignore_les_vols_ecartes_a_la_main(tmp_path, conn):
+    build_queue_fixture(tmp_path, conn)
+    fbp = {PILOT: ("gpx",)}
+    queue = flights_db.get_global_queue(conn, [PILOT], files_by_pilot=fbp, ignored_nums=["10", 40])
+    assert nums(queue) == ["50", "20"]   # numéros en texte ou en entier
+    assert nums(flights_db.get_global_queue(conn, [PILOT], files_by_pilot=fbp,
+                                            ignored_nums=[])) == ["50", "10", "40", "20"]
+
+
 def test_summary_no_raw_et_absent(tmp_path, conn):
     build_queue_fixture(tmp_path, conn)
     conn.execute("UPDATE flights SET syride_status='absent' WHERE num='50'")
