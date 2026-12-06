@@ -495,19 +495,23 @@ def process_pilots(path: str, pilots: list, do_scrape: bool = True,
 
     files_by_pilot = dict(files_by_pilot or {})
 
-    download_dir = os.path.abspath(os.path.join(path, "_tmp_downloads"))
+    # Dossier de téléchargement PROPRE À CE LANCEMENT (créé à l'ouverture de Chrome) : un
+    # dossier partagé était supprimé par la fin de tout autre lancement de main.py en parallèle
+    # (même --scrap 0), ce qui faisait échouer les téléchargements en cours (Errno 2).
     if private:
         profile_dir = None if dry_run else tempfile.mkdtemp(prefix="syride_private_")
     else:
         profile_dir = os.path.abspath(os.path.join(path, "_chrome_profile"))
 
-    ctx = {"driver": None, "tmp_profiles": []}
+    ctx = {"driver": None, "tmp_profiles": [], "download_dir": None}
     scraper.set_turnstile_debug_dir(None if dry_run else path)   # capture du premier défi (R4)
 
     def open_window(connected):
         """Ouvre UNE fenêtre. connected=True : profil habituel + connexion ; sinon fenêtre privée à
         profil temporaire, sans jamais appeler open_site_and_login. Retourne la connexion (bool)."""
-        os.makedirs(download_dir, exist_ok=True)
+        if ctx["download_dir"] is None:
+            ctx["download_dir"] = tempfile.mkdtemp(prefix="syride_downloads_")
+        download_dir = ctx["download_dir"]
         if connected:
             profile, priv = profile_dir, private
         else:
@@ -742,7 +746,7 @@ def process_pilots(path: str, pilots: list, do_scrape: bool = True,
 
                     try:
                         status, n_limits = process_flight(
-                            driver[0], download_dir, path, pilot, nav, data_nav, budget,
+                            driver[0], ctx["download_dir"], path, pilot, nav, data_nav, budget,
                             need_gpx=item["need_gpx"], need_igc=item["need_igc"],
                             need_info=item["need_info"],
                             allow_download=connected and not downloads_blocked,
@@ -879,7 +883,8 @@ def process_pilots(path: str, pilots: list, do_scrape: bool = True,
             close_window()
             for tmp in ctx["tmp_profiles"]:
                 shutil.rmtree(tmp, ignore_errors=True)   # profils sans connexion jetables
-            shutil.rmtree(download_dir, ignore_errors=True)
+            if ctx["download_dir"]:
+                shutil.rmtree(ctx["download_dir"], ignore_errors=True)
             if private and profile_dir:
                 shutil.rmtree(profile_dir, ignore_errors=True)  # profil temporaire jetable
             conn.close()
