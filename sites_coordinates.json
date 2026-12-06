@@ -66,20 +66,27 @@
     "n_files": 17
   },
   "Aillons Station": {
-    "latitude": 45.610217,
-    "longitude": 6.098033,
-    "n_files": 1
+    "latitude": 45.61023758333334,
+    "longitude": 6.098016583333333,
+    "n_available": 4,
+    "n_files": 4
   },
   "Algodonales - Levante": {
     "latitude": 36.897,
     "longitude": -5.3896999999999995,
     "n_files": 2
   },
+  "Allumage En Vol": {
+    "latitude": 45.68978333333333,
+    "longitude": 5.9603,
+    "n_available": 1,
+    "n_files": 1
+  },
   "Alpage Sous Le Nivolet": {
-    "latitude": 45.609625,
-    "longitude": 5.9631,
-    "n_available": 2,
-    "n_files": 2
+    "latitude": 45.60975555555556,
+    "longitude": 5.963191666666667,
+    "n_available": 6,
+    "n_files": 6
   },
   "Alpe D'Huez : Le Signal": {
     "latitude": 45.10043866666666,
@@ -107,9 +114,10 @@
     "n_files": 6
   },
   "Arbre À Jacques": {
-    "latitude": 44.2247415,
-    "longitude": 5.4740335,
-    "n_files": 2
+    "latitude": 44.22479991666666,
+    "longitude": 5.473570916666667,
+    "n_available": 4,
+    "n_files": 4
   },
   "Artouan": {
     "latitude": 45.783166333333334,
@@ -121,16 +129,22 @@
     "longitude": 6.036003920000001,
     "n_files": 25
   },
+  "Aspres Sur Buëch": {
+    "latitude": 44.540663333333335,
+    "longitude": 5.712886666666666,
+    "n_available": 5,
+    "n_files": 5
+  },
   "Atero Accous Départ M V": {
     "latitude": 42.976117,
     "longitude": -0.60205,
     "n_files": 2
   },
   "Aubas": {
-    "latitude": 45.088751214285715,
-    "longitude": 1.215047666666667,
-    "n_available": 14,
-    "n_files": 14
+    "latitude": 45.08875113333333,
+    "longitude": 1.2150567111111112,
+    "n_available": 15,
+    "n_files": 15
   },
   "Aubeville": {
     "latitude": 45.49739336,
@@ -252,9 +266,10 @@
     "n_files": 1
   },
   "Bisanne": {
-    "latitude": 45.746529,
-    "longitude": 6.507177,
-    "n_files": 1
+    "latitude": 45.746654111111106,
+    "longitude": 6.507220111111111,
+    "n_available": 3,
+    "n_files": 3
   },
   "Blaignan": {
     "latitude": 45.318633,
@@ -312,9 +327,16 @@
     "n_files": 1
   },
   "Bosse Sous L'Alpage Sous La Croix": {
-    "latitude": 45.6048665,
-    "longitude": 5.9612,
-    "n_files": 2
+    "latitude": 45.60494988888888,
+    "longitude": 5.961205555555556,
+    "n_available": 3,
+    "n_files": 3
+  },
+  "Breche Du Pin": {
+    "latitude": 45.2343,
+    "longitude": 6.148416666666667,
+    "n_available": 1,
+    "n_files": 1
   },
   "Bros": {
     "latitude": 45.066716666666665,
@@ -378,9 +400,10 @@
     "n_files": 3
   },
   "Ceillac Haut": {
-    "latitude": 44.66698546666667,
-    "longitude": 6.785705533333334,
-    "n_files": 15
+    "latitude": 44.666923999999995,
+    "longitude": 6.785583314814815,
+    "n_available": 18,
+    "n_files": 18
   },
   "Cenes De La Vega": {
     "latitude": 37.14267707692307,
@@ -418,8 +441,21 @@
     "n_files": 25
   },
   "Champ79": {
-    "latitude": 46.200917,
-    "longitude": -0.329017,
+    "latitude": 46.19752233333333,
+    "longitude": -0.3313612222222222,
+    "n_available": 3,
+    "n_files": 3
+  },
+  "Chamrousse": {
+    "latitude": 45.13015,
+    "longitude": 5.883108333333333,
+    "n_available": 2,
+    "n_files": 2
+  },
+  "Charmant Som": {
+    "latitude": 45.3231,
+    "longitude": 5.762683333333333,
+    "n_available": 1,
     "n_files": 1
   },
   "Charmont-sous-Barbuise": {
@@ -445,9 +481,10 @@
     "n_files": 21
   },
   "Cheminer La Clapouse": {
-    "latitude": 44.3356915,
-    "longitude": 6.7963249999999995,
-    "n_files": 2
+    "latitude": 44.335660999999995,
+    "longitude": 6.796316666666667,
+    "n_available": 3,
+    "n_files": 3
   },
   "Chenac": {
     "latitude": 45.50915733333333,
@@ -524,6 +561,12 @@
     "longitude": 6.307708,
     "n_files": 2
   },
+  "Col De La Loze": {
+    "latitude": 45.407783333333334,
+    "longitude": 6.601616666666667,
+    "n_available": 1,
+    "n_files": 1
+  },
   "Col De La Pourrachière": {
     "latitude": 44.6136915,
     "longitude": 6.272183500000001,
@@ -550,20 +593,33 @@
     "n_files": 2
   },
   "Col Des Prés": {
-    "latitude": 45.583798,
-    "longitude": 6.053852,
-    "n_available": 16,
-    "n_files": 16
+    "latitude": 45.58378525925926,
+    "longitude": 6.053860111111111,
+    "n_available": 18,
+    "n_files": 18
   },
   "Col Des Ruillans": {
-    "latitude": 45.009717,
-    "longitude": 6.264133,
-    "n_files": 1
+    "latitude": 45.01070841666667,
+    "longitude": 6.267824916666666,
+    "n_available": 4,
+    "n_files": 4
   },
   "Col Du Belvedere": {
     "latitude": 45.9849,
     "longitude": 6.8744,
     "n_files": 1
+  },
+  "Col Du Galcier Blanc": {
+    "latitude": 44.95215,
+    "longitude": 6.4003,
+    "n_available": 1,
+    "n_files": 1
+  },
+  "Col Du Glandon": {
+    "latitude": 45.23963333333333,
+    "longitude": 6.176724999999999,
+    "n_available": 2,
+    "n_files": 2
   },
   "Col Du Joly": {
     "latitude": 45.787066749999994,
@@ -602,24 +658,34 @@
     "n_files": 15
   },
   "Col Servenne": {
-    "latitude": 45.568167,
-    "longitude": 6.055417,
+    "latitude": 45.56797516666667,
+    "longitude": 6.055541833333333,
+    "n_available": 2,
+    "n_files": 2
+  },
+  "Col Sud Pelvoux": {
+    "latitude": 44.89495,
+    "longitude": 6.4001166666666665,
+    "n_available": 1,
     "n_files": 1
   },
   "Collet D Allevard - Malatrait": {
-    "latitude": 45.393733,
-    "longitude": 6.106217,
-    "n_files": 1
+    "latitude": 45.39264988888889,
+    "longitude": 6.112022333333333,
+    "n_available": 3,
+    "n_files": 3
   },
   "Collet D'Allevard - Pré Rond": {
-    "latitude": 45.407017,
-    "longitude": 6.128183,
-    "n_files": 1
+    "latitude": 45.40782516666667,
+    "longitude": 6.1276665,
+    "n_available": 2,
+    "n_files": 2
   },
   "Collet D'Allevard - Sud": {
-    "latitude": 45.392125,
-    "longitude": 6.114974999999999,
-    "n_files": 2
+    "latitude": 45.39210833333333,
+    "longitude": 6.114954166666667,
+    "n_available": 4,
+    "n_files": 4
   },
   "Colombis": {
     "latitude": 44.4923415,
@@ -647,9 +713,16 @@
     "n_files": 2
   },
   "Courtet": {
-    "latitude": 44.77022022222222,
-    "longitude": 5.79812,
-    "n_files": 18
+    "latitude": 44.7702182,
+    "longitude": 5.798111106666668,
+    "n_available": 27,
+    "n_files": 25
+  },
+  "Courtet Deco Baronne": {
+    "latitude": 44.76773333333333,
+    "longitude": 5.813583333333334,
+    "n_available": 1,
+    "n_files": 1
   },
   "Courçon Eol'Aunis": {
     "latitude": 46.24920328,
@@ -662,9 +735,10 @@
     "n_files": 4
   },
   "Croix D'Allant": {
-    "latitude": 45.658275,
-    "longitude": 6.202775,
-    "n_files": 2
+    "latitude": 45.658341666666665,
+    "longitude": 6.202954166666667,
+    "n_available": 8,
+    "n_files": 8
   },
   "Croix De St Sandoux": {
     "latitude": 45.63141675,
@@ -684,9 +758,10 @@
     "n_files": 1
   },
   "Crète Sous La Croix": {
-    "latitude": 45.6127085,
-    "longitude": 5.969525,
-    "n_files": 2
+    "latitude": 45.605433399999995,
+    "longitude": 5.969116666666666,
+    "n_available": 5,
+    "n_files": 5
   },
   "Crêt Du Loup": {
     "latitude": 45.8909665,
@@ -719,24 +794,39 @@
     "n_files": 1
   },
   "Deco Bouilloux": {
-    "latitude": 45.8001165,
-    "longitude": 5.867100000000001,
-    "n_files": 4
+    "latitude": 45.799890380952384,
+    "longitude": 5.8669,
+    "n_available": 7,
+    "n_files": 7
+  },
+  "Deco Delta Sapenay": {
+    "latitude": 45.815933333333334,
+    "longitude": 5.8622,
+    "n_available": 1,
+    "n_files": 1
   },
   "Dent De Crolles": {
-    "latitude": 45.308657374999996,
-    "longitude": 5.854826375,
-    "n_files": 8
+    "latitude": 45.30873718181818,
+    "longitude": 5.855196454545453,
+    "n_available": 11,
+    "n_files": 11
   },
   "Dent De Pleuven": {
     "latitude": 45.672233,
     "longitude": 6.187233,
     "n_files": 1
   },
-  "Dormillouse Nord": {
-    "latitude": 44.408233,
-    "longitude": 6.3825,
+  "Dome De Bellefond": {
+    "latitude": 45.3418,
+    "longitude": 5.8778500000000005,
+    "n_available": 1,
     "n_files": 1
+  },
+  "Dormillouse Nord": {
+    "latitude": 44.40744433333333,
+    "longitude": 6.383833333333333,
+    "n_available": 3,
+    "n_files": 3
   },
   "Double Cornu": {
     "latitude": 42.958283,
@@ -765,9 +855,10 @@
     "n_files": 3
   },
   "Dune du Pilat - Les Gaillouneys": {
-    "latitude": 44.56513475,
-    "longitude": -1.236289125,
-    "n_files": 8
+    "latitude": 44.565116311111105,
+    "longitude": -1.2361453111111114,
+    "n_available": 15,
+    "n_files": 15
   },
   "Dune du Pilat - Waggas School": {
     "latitude": 44.57923589473685,
@@ -841,9 +932,10 @@
     "n_files": 8
   },
   "Flégère Bas": {
-    "latitude": 45.952733499999994,
-    "longitude": 6.884458,
-    "n_files": 2
+    "latitude": 45.95546122222222,
+    "longitude": 6.884955333333333,
+    "n_available": 3,
+    "n_files": 3
   },
   "Fort De La Platte": {
     "latitude": 45.63721683333333,
@@ -887,9 +979,10 @@
     "n_files": 1
   },
   "Gourdon": {
-    "latitude": 43.725233,
-    "longitude": 6.947833,
-    "n_files": 1
+    "latitude": 43.72533316666667,
+    "longitude": 6.947583166666666,
+    "n_available": 2,
+    "n_files": 2
   },
   "Grand Aréa": {
     "latitude": 44.979217,
@@ -897,9 +990,10 @@
     "n_files": 1
   },
   "Grand Roc Y'S": {
-    "latitude": 45.5859835,
-    "longitude": 6.0754079999999995,
-    "n_files": 2
+    "latitude": 45.58595011111112,
+    "longitude": 6.075327555555556,
+    "n_available": 3,
+    "n_files": 3
   },
   "Grand Schuss": {
     "latitude": 45.40565,
@@ -907,10 +1001,10 @@
     "n_files": 3
   },
   "Grand Som": {
-    "latitude": 45.371183333333335,
-    "longitude": 5.81265,
-    "n_available": 1,
-    "n_files": 1
+    "latitude": 45.36948888888889,
+    "longitude": 5.819966666666666,
+    "n_available": 3,
+    "n_files": 3
   },
   "Grands Montets": {
     "latitude": 45.947083,
@@ -956,10 +1050,10 @@
     "n_files": 25
   },
   "Intermédiaire Sud Margériaz": {
-    "latitude": 45.625005666666674,
-    "longitude": 6.048811111111111,
-    "n_available": 3,
-    "n_files": 3
+    "latitude": 45.62515006666666,
+    "longitude": 6.04872,
+    "n_available": 5,
+    "n_files": 5
   },
   "Izana": {
     "latitude": 28.329745100000004,
@@ -992,9 +1086,10 @@
     "n_files": 9
   },
   "Jas D'Oris": {
-    "latitude": 44.9285085,
-    "longitude": 5.8862000000000005,
-    "n_files": 2
+    "latitude": 44.92858344444445,
+    "longitude": 5.886388888888889,
+    "n_available": 3,
+    "n_files": 3
   },
   "Javerlhac": {
     "latitude": 45.55365560869566,
@@ -1079,20 +1174,22 @@
     "n_files": 25
   },
   "La Scia": {
-    "latitude": 45.345358000000004,
-    "longitude": 5.845772055555557,
-    "n_available": 6,
-    "n_files": 6
+    "latitude": 45.34525813333333,
+    "longitude": 5.845978233333334,
+    "n_available": 10,
+    "n_files": 10
   },
   "La Tanière": {
-    "latitude": 44.216937,
-    "longitude": 5.478003666666666,
-    "n_files": 9
+    "latitude": 44.21678027272728,
+    "longitude": 5.478075727272727,
+    "n_available": 11,
+    "n_files": 11
   },
   "Lac Du Pontet": {
-    "latitude": 45.049283,
-    "longitude": 6.356233,
-    "n_files": 1
+    "latitude": 45.04921658333333,
+    "longitude": 6.354941583333334,
+    "n_available": 4,
+    "n_files": 4
   },
   "Langlardie": {
     "latitude": 45.62611,
@@ -1120,14 +1217,16 @@
     "n_files": 2
   },
   "Lavaud": {
-    "latitude": 45.76854633333333,
-    "longitude": 0.36304800000000004,
-    "n_files": 9
+    "latitude": 45.76939891111111,
+    "longitude": 0.3596332444444445,
+    "n_available": 15,
+    "n_files": 15
   },
   "Le Banchet": {
-    "latitude": 45.567314,
-    "longitude": 5.7311153333333325,
-    "n_files": 3
+    "latitude": 45.567085066666664,
+    "longitude": 5.7311825333333335,
+    "n_available": 5,
+    "n_files": 5
   },
   "Le Brévent": {
     "latitude": 45.930733,
@@ -1145,9 +1244,10 @@
     "n_files": 8
   },
   "Le Chat": {
-    "latitude": 45.663072875,
-    "longitude": 5.821304125,
-    "n_files": 8
+    "latitude": 45.66307033333333,
+    "longitude": 5.821299962962963,
+    "n_available": 9,
+    "n_files": 9
   },
   "Le Chauvet": {
     "latitude": 44.6613632,
@@ -1160,10 +1260,10 @@
     "n_files": 8
   },
   "Le Colombier - Bauges": {
-    "latitude": 45.64417933333333,
-    "longitude": 6.118412333333334,
-    "n_available": 4,
-    "n_files": 4
+    "latitude": 45.64401675,
+    "longitude": 6.117029083333334,
+    "n_available": 8,
+    "n_files": 8
   },
   "Le Cuchon D'Ancelle": {
     "latitude": 44.63512766666667,
@@ -1171,13 +1271,20 @@
     "n_files": 3
   },
   "Le Cuchon d'Ancelle": {
-    "latitude": 44.63395454545454,
-    "longitude": 6.218174272727273,
-    "n_files": 11
+    "latitude": 44.63388055555555,
+    "longitude": 6.217901416666667,
+    "n_available": 12,
+    "n_files": 12
   },
   "Le Dôme": {
     "latitude": 44.348933,
     "longitude": 6.728717,
+    "n_files": 1
+  },
+  "Le Fils": {
+    "latitude": 45.632666666666665,
+    "longitude": 5.688116666666667,
+    "n_available": 1,
     "n_files": 1
   },
   "Le Fort - Sud": {
@@ -1195,10 +1302,22 @@
     "longitude": 6.536967,
     "n_files": 1
   },
+  "Le Grand Ratz": {
+    "latitude": 45.3293,
+    "longitude": 5.635666666666666,
+    "n_available": 1,
+    "n_files": 1
+  },
   "Le Menil": {
     "latitude": 47.903633,
     "longitude": 6.804517,
     "n_files": 1
+  },
+  "Le Méruz": {
+    "latitude": 45.785425000000004,
+    "longitude": 6.415108333333333,
+    "n_available": 2,
+    "n_files": 2
   },
   "Le Nid D'Aigle": {
     "latitude": 29.701452000000003,
@@ -1252,9 +1371,10 @@
     "n_files": 25
   },
   "Le Sire Nord": {
-    "latitude": 45.634734095238095,
-    "longitude": 5.9621532380952385,
-    "n_files": 21
+    "latitude": 45.63485930666667,
+    "longitude": 5.96215004,
+    "n_available": 26,
+    "n_files": 25
   },
   "Legzira": {
     "latitude": 29.441935,
@@ -1306,6 +1426,12 @@
     "longitude": 6.772108,
     "n_files": 2
   },
+  "Les Ebats": {
+    "latitude": 45.617866666666664,
+    "longitude": 5.927666666666667,
+    "n_available": 1,
+    "n_files": 1
+  },
   "Les Flores": {
     "latitude": 45.71446725,
     "longitude": 0.24851425,
@@ -1353,9 +1479,10 @@
     "n_files": 25
   },
   "Les Myrtilles": {
-    "latitude": 42.7771835,
-    "longitude": 0.3797335,
-    "n_files": 2
+    "latitude": 42.77719455555555,
+    "longitude": 0.3797834444444444,
+    "n_available": 3,
+    "n_files": 3
   },
   "Les Pallis": {
     "latitude": 47.2203436875,
@@ -1363,9 +1490,10 @@
     "n_files": 16
   },
   "Les Plagnes": {
-    "latitude": 45.383844333333336,
-    "longitude": 6.148910999999999,
-    "n_files": 3
+    "latitude": 45.38458326666667,
+    "longitude": 6.148416599999999,
+    "n_available": 5,
+    "n_files": 5
   },
   "Les Prés Hauts": {
     "latitude": 44.39447233333333,
@@ -1373,9 +1501,16 @@
     "n_files": 3
   },
   "Les Richards": {
-    "latitude": 44.6808399,
-    "longitude": 6.2314283,
-    "n_files": 10
+    "latitude": 44.68086241666666,
+    "longitude": 6.231444416666668,
+    "n_available": 12,
+    "n_files": 12
+  },
+  "Lescheraines": {
+    "latitude": 45.700833333333335,
+    "longitude": 6.113183333333334,
+    "n_available": 1,
+    "n_files": 1
   },
   "Lf1660": {
     "latitude": 45.580837360000004,
@@ -1393,9 +1528,10 @@
     "n_files": 1
   },
   "Ligne Électrique": {
-    "latitude": 46.865155869565235,
-    "longitude": -0.1700269130434783,
-    "n_files": 23
+    "latitude": 46.86514273333333,
+    "longitude": -0.17010876,
+    "n_available": 26,
+    "n_files": 25
   },
   "Los Marcos": {
     "latitude": 28.1427835,
@@ -1427,6 +1563,12 @@
     "longitude": -0.0027482631578947367,
     "n_files": 19
   },
+  "Mallow E'S": {
+    "latitude": 45.61701666666667,
+    "longitude": 6.6055,
+    "n_available": 2,
+    "n_files": 2
+  },
   "Maquis Master": {
     "latitude": 44.078433,
     "longitude": 6.406933,
@@ -1435,6 +1577,12 @@
   "Marennes": {
     "latitude": 45.8251835,
     "longitude": -1.0749835,
+    "n_files": 2
+  },
+  "Margeriaz": {
+    "latitude": 45.625166666666665,
+    "longitude": 6.048808333333334,
+    "n_available": 2,
     "n_files": 2
   },
   "Marlens": {
@@ -1492,6 +1640,12 @@
     "longitude": 6.8676165000000005,
     "n_files": 2
   },
+  "Mont De La Coche": {
+    "latitude": 45.66676666666667,
+    "longitude": 6.224,
+    "n_available": 1,
+    "n_files": 1
+  },
   "Mont Granier": {
     "latitude": 45.464483333333334,
     "longitude": 5.925483333333333,
@@ -1521,14 +1675,16 @@
     "n_files": 1
   },
   "Mont Pelat": {
-    "latitude": 45.5933335,
-    "longitude": 6.113575,
-    "n_files": 2
+    "latitude": 45.593237583333334,
+    "longitude": 6.113033333333333,
+    "n_available": 4,
+    "n_files": 4
   },
   "Mont Peney": {
-    "latitude": 45.59752075,
-    "longitude": 5.98732925,
-    "n_files": 4
+    "latitude": 45.59736105555555,
+    "longitude": 5.987277833333333,
+    "n_available": 6,
+    "n_files": 6
   },
   "Mont St-Michel": {
     "latitude": 45.55084983333333,
@@ -1545,6 +1701,12 @@
     "latitude": 45.592283,
     "longitude": 6.05325,
     "n_files": 1
+  },
+  "Montagne De Buc": {
+    "latitude": 44.224799999999995,
+    "longitude": 5.473894444444444,
+    "n_available": 3,
+    "n_files": 3
   },
   "Montagne De Tejina": {
     "latitude": 28.190942,
@@ -1568,13 +1730,20 @@
     "n_files": 1
   },
   "Montclar": {
-    "latitude": 44.402999875,
-    "longitude": 6.370968625,
-    "n_files": 8
+    "latitude": 44.40317730952381,
+    "longitude": 6.369871357142857,
+    "n_available": 14,
+    "n_files": 14
   },
   "Monte Baldo": {
     "latitude": 45.7749,
     "longitude": 10.863133,
+    "n_files": 1
+  },
+  "Montfroid": {
+    "latitude": 45.21576666666667,
+    "longitude": 6.156183333333333,
+    "n_available": 1,
     "n_files": 1
   },
   "Montlambert": {
@@ -1608,9 +1777,10 @@
     "n_files": 2
   },
   "Nivolet Grands Prés": {
-    "latitude": 45.605875,
-    "longitude": 5.968125000000001,
-    "n_files": 2
+    "latitude": 45.605983333333334,
+    "longitude": 5.967979166666667,
+    "n_available": 4,
+    "n_files": 4
   },
   "Nogaro": {
     "latitude": 43.767630583333336,
@@ -1651,6 +1821,12 @@
     "latitude": 45.739267,
     "longitude": 5.727975000000001,
     "n_files": 2
+  },
+  "Pas De L'Echelle": {
+    "latitude": 45.60965,
+    "longitude": 5.963033333333334,
+    "n_available": 1,
+    "n_files": 1
   },
   "Passy - Plaine Joux": {
     "latitude": 45.949096,
@@ -1697,10 +1873,17 @@
     "longitude": 5.80565,
     "n_files": 2
   },
+  "Petite Sambuy": {
+    "latitude": 45.69525,
+    "longitude": 6.26435,
+    "n_available": 1,
+    "n_files": 1
+  },
   "Pey Gros": {
-    "latitude": 43.271330375000005,
-    "longitude": 5.66925975,
-    "n_files": 8
+    "latitude": 43.27139048717949,
+    "longitude": 5.669022666666667,
+    "n_available": 13,
+    "n_files": 13
   },
   "Peyragudes": {
     "latitude": 42.78085736,
@@ -1759,9 +1942,10 @@
     "n_files": 7
   },
   "Planfait": {
-    "latitude": 45.85311930769231,
-    "longitude": 6.222707615384615,
-    "n_files": 13
+    "latitude": 45.85312922916667,
+    "longitude": 6.222720770833334,
+    "n_available": 16,
+    "n_files": 16
   },
   "Planpraz": {
     "latitude": 45.937052720000004,
@@ -1799,16 +1983,16 @@
     "n_files": 25
   },
   "Pointe De La Galopaz": {
-    "latitude": 45.56808695238095,
-    "longitude": 6.069260785714285,
-    "n_available": 14,
-    "n_files": 14
+    "latitude": 45.56802780952381,
+    "longitude": 6.069085761904761,
+    "n_available": 21,
+    "n_files": 21
   },
   "Pointe De La Sauge": {
-    "latitude": 45.55067506666667,
-    "longitude": 6.057656633333333,
-    "n_available": 10,
-    "n_files": 10
+    "latitude": 45.55061543589745,
+    "longitude": 6.057687153846152,
+    "n_available": 13,
+    "n_files": 13
   },
   "Pointe Fine": {
     "latitude": 44.437,
@@ -1824,6 +2008,12 @@
     "latitude": 43.90882233333334,
     "longitude": 3.860999666666667,
     "n_files": 3
+  },
+  "Port": {
+    "latitude": 46.15861666666667,
+    "longitude": 5.573616666666666,
+    "n_available": 2,
+    "n_files": 2
   },
   "Prade": {
     "latitude": 45.15731000000001,
@@ -1930,6 +2120,12 @@
     "longitude": 6.859483,
     "n_files": 1
   },
+  "Rochebrune": {
+    "latitude": 45.50849166666667,
+    "longitude": 6.237933333333333,
+    "n_available": 2,
+    "n_files": 2
+  },
   "Rocher De La Badaz": {
     "latitude": 45.630267,
     "longitude": 6.108617,
@@ -1976,6 +2172,12 @@
     "longitude": 5.8898368,
     "n_files": 25
   },
+  "Saint Hilaire Déco Nord": {
+    "latitude": 45.31015,
+    "longitude": 5.890739999999999,
+    "n_available": 5,
+    "n_files": 5
+  },
   "Saint Hilaire Pistes": {
     "latitude": 45.31403866666667,
     "longitude": 5.8752,
@@ -1990,6 +2192,12 @@
     "latitude": 45.63232604000001,
     "longitude": -0.15925784,
     "n_files": 25
+  },
+  "Saint-Aubin": {
+    "latitude": 46.513775,
+    "longitude": -1.0821,
+    "n_available": 2,
+    "n_files": 2
   },
   "Saint-Hilaire": {
     "latitude": 45.308388679999986,
@@ -2023,6 +2231,12 @@
     "longitude": 8.862667,
     "n_files": 1
   },
+  "Sambuy": {
+    "latitude": 45.69865,
+    "longitude": 6.271983333333333,
+    "n_available": 1,
+    "n_files": 1
+  },
   "Samoens 1600": {
     "latitude": 46.05407590909092,
     "longitude": 6.697279181818183,
@@ -2050,16 +2264,16 @@
     "n_files": 19
   },
   "Semnoz": {
-    "latitude": 45.80506668627451,
-    "longitude": 6.092880431372549,
-    "n_available": 17,
-    "n_files": 17
+    "latitude": 45.805052796296295,
+    "longitude": 6.092992629629629,
+    "n_available": 18,
+    "n_files": 18
   },
   "Serpaton": {
-    "latitude": 44.91290425,
-    "longitude": 5.5921585,
-    "n_available": 4,
-    "n_files": 4
+    "latitude": 44.91267504166666,
+    "longitude": 5.591983416666666,
+    "n_available": 8,
+    "n_files": 8
   },
   "Sid Ifni": {
     "latitude": 29.409117,
@@ -2093,9 +2307,10 @@
     "n_files": 2
   },
   "Sommet Du Puy De Dome": {
-    "latitude": 45.7717932,
-    "longitude": 2.9631466000000004,
-    "n_files": 5
+    "latitude": 45.77193561904762,
+    "longitude": 2.963830904761905,
+    "n_available": 7,
+    "n_files": 7
   },
   "Soubise": {
     "latitude": 45.961567270833335,
@@ -2169,6 +2384,12 @@
     "longitude": 6.371375320000001,
     "n_files": 25
   },
+  "St-Jean Sud": {
+    "latitude": 46.51005833333333,
+    "longitude": -1.10515,
+    "n_available": 2,
+    "n_files": 2
+  },
   "Stèle Bonaparte": {
     "latitude": 48.706208000000004,
     "longitude": -2.922742,
@@ -2180,10 +2401,10 @@
     "n_files": 1
   },
   "Séderon-Mévouillon : Bergies Nord": {
-    "latitude": 44.203706986111115,
-    "longitude": 5.510610388888888,
-    "n_available": 24,
-    "n_files": 24
+    "latitude": 44.20372604,
+    "longitude": 5.510627306666667,
+    "n_available": 25,
+    "n_files": 25
   },
   "Séderon-Mévouillon : Bergies Sud": {
     "latitude": 44.202789,
@@ -2192,9 +2413,10 @@
     "n_files": 9
   },
   "Séderon-Mévouillon : Buc": {
-    "latitude": 44.21358481818181,
-    "longitude": 5.477636363636363,
-    "n_files": 11
+    "latitude": 44.21363469444444,
+    "longitude": 5.477586111111111,
+    "n_available": 12,
+    "n_files": 12
   },
   "Séderon-Mévouillon : La Trappe": {
     "latitude": 44.25288866666667,
@@ -2202,14 +2424,16 @@
     "n_files": 3
   },
   "Séderon-Mévouillon : Le Fort Est": {
-    "latitude": 44.237467,
-    "longitude": 5.4822,
-    "n_files": 1
+    "latitude": 44.23767783333334,
+    "longitude": 5.4825027777777775,
+    "n_available": 6,
+    "n_files": 6
   },
   "Séderon-Mévouillon : Le Fort Ouest": {
-    "latitude": 44.237767,
-    "longitude": 5.48125,
-    "n_files": 1
+    "latitude": 44.23750005555556,
+    "longitude": 5.482058333333334,
+    "n_available": 6,
+    "n_files": 6
   },
   "Tafraote": {
     "latitude": 29.71040566666667,
@@ -2256,6 +2480,12 @@
     "longitude": 6.051183,
     "n_files": 2
   },
+  "Thorenc": {
+    "latitude": 43.81366666666667,
+    "longitude": 6.811366666666666,
+    "n_available": 1,
+    "n_files": 1
+  },
   "Tifnit": {
     "latitude": 30.16396,
     "longitude": -9.64315075,
@@ -2277,9 +2507,10 @@
     "n_files": 5
   },
   "Tout Blanc": {
-    "latitude": 45.657591499999995,
-    "longitude": -0.340325,
-    "n_files": 2
+    "latitude": 45.658299888888884,
+    "longitude": -0.33864999999999995,
+    "n_available": 3,
+    "n_files": 3
   },
   "Trainon": {
     "latitude": 44.252617,
@@ -2337,9 +2568,10 @@
     "n_files": 25
   },
   "Val Pelouse": {
-    "latitude": 45.419992857142866,
-    "longitude": 6.169734571428572,
-    "n_files": 14
+    "latitude": 45.41997857142857,
+    "longitude": 6.169896857142858,
+    "n_available": 21,
+    "n_files": 21
   },
   "Valbeleix": {
     "latitude": 45.466049999999996,
@@ -2372,6 +2604,12 @@
     "longitude": 6.0390250000000005,
     "n_files": 2
   },
+  "Villard - Cote 2000": {
+    "latitude": 45.03001666666667,
+    "longitude": 5.567425,
+    "n_available": 4,
+    "n_files": 4
+  },
   "Vindelle-vars": {
     "latitude": 45.738851076923076,
     "longitude": 0.12669992307692307,
@@ -2380,6 +2618,24 @@
   "Volcan": {
     "latitude": 28.320333,
     "longitude": -16.486467,
+    "n_files": 1
+  },
+  "Y'S Cret Du Boeuf": {
+    "latitude": 45.6112,
+    "longitude": 6.59,
+    "n_available": 2,
+    "n_files": 2
+  },
+  "Y'S Mandou": {
+    "latitude": 45.616594444444445,
+    "longitude": 6.6055166666666665,
+    "n_available": 3,
+    "n_files": 3
+  },
+  "Y'S Pause Clapouse": {
+    "latitude": 44.34968333333333,
+    "longitude": 6.793783333333334,
+    "n_available": 1,
     "n_files": 1
   }
 }
