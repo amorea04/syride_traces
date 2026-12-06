@@ -7,6 +7,20 @@ const nbsp = /[\u00a0\u202f]/g;
 const countText = async (page: Page) =>
   ((await page.getByTestId('flight-count').textContent()) ?? '').replace(nbsp, ' ');
 
+/**
+ * Les sections différées (6.3) se montent à un moment variable et décalent la page : on monte, dans l'ordre, celles
+ * qui précèdent le graphique visé, sinon un menu ouvert se referme ou le graphique finit hors de l'écran.
+ */
+async function mountDeferred(page: Page, ids: string[]) {
+  for (const id of ids) {
+    // Nouvel essai si le repère est remplacé par la section pendant le défilement.
+    await expect(async () => {
+      await page.locator(`#${id}`).scrollIntoViewIfNeeded({ timeout: 1_000 });
+      await expect(page.locator(`#${id}[data-deferred]`)).toHaveCount(0, { timeout: 2_000 });
+    }).toPass({ timeout: 10_000 });
+  }
+}
+
 const SECTIONS = [
   'vue-ensemble',
   'saison-groupe',
@@ -44,15 +58,7 @@ test.describe('tableau de bord', () => {
   test('un clic sur une barre du graphique Répartitions (axe pilote) ajoute le filtre', async ({ page }) => {
     await page.goto('/');
     const section = page.locator('#repartitions');
-    // Les sections différées (6.3) se montent à un moment variable et décalent la page : on attend celles qui précèdent
-    // le graphique, sinon le menu se referme ou le graphique finit hors de l'écran.
-    for (const id of ['caracteristiques', 'evolution', 'repartitions']) {
-      // Nouvel essai si le repère est remplacé par la section pendant le défilement.
-      await expect(async () => {
-        await page.locator(`#${id}`).scrollIntoViewIfNeeded({ timeout: 1_000 });
-        await expect(page.locator(`#${id}[data-deferred]`)).toHaveCount(0, { timeout: 2_000 });
-      }).toPass({ timeout: 10_000 });
-    }
+    await mountDeferred(page, ['caracteristiques', 'evolution', 'repartitions']);
     await section.scrollIntoViewIfNeeded();
     await page.getByRole('textbox', { name: 'Axe' }).click();
     await page.getByRole('option', { name: 'Pilote', exact: true }).click();
@@ -105,6 +111,16 @@ test.describe('tableau de bord', () => {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto('/');
     const section = page.locator('#nuage');
+    await mountDeferred(page, [
+      'caracteristiques',
+      'evolution',
+      'repartitions',
+      'rythme',
+      'quand',
+      'durees',
+      'materiel',
+      'nuage',
+    ]);
     await section.scrollIntoViewIfNeeded();
     await expect(section.getByRole('heading', { name: 'Durée des vols' })).toBeVisible();
     await expect(section.locator('canvas').first()).toBeVisible();
