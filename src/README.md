@@ -80,8 +80,10 @@ IGC manquants des profils qui en demandent.
 **Rattrapage des fiches brutes.** Les vols déjà présents sur le disque n'ont pas de fiche brute : elles
 sont rattrapées au fil des lancements, après les vols nouveaux ou incomplets, dans la limite de
 `--max-sheets` (40 fiches par lancement par défaut, `MAX_SHEETS_PAR_LANCEMENT`). Tant qu'un vol n'a
-pas sa fiche, ses statistiques viennent de son GPX (puis du JSON). `--backfill-raw 0` désactive ce
-rattrapage pour un lancement.
+pas sa fiche, ses statistiques viennent de son GPX (puis du JSON). Le rattrapage ne vise que les vols
+sans GPX et ceux datés de `RATTRAPAGE_BRUTE_DEPUIS_ANNEE` (2026) ou après : un vol plus ancien qui a
+son GPX n'est pas revisité pour sa seule fiche brute (elle n'apporterait que `vario_min`,
+`hauteur_sol_max` et `heure_plafond`). `--backfill-raw 0` désactive ce rattrapage pour un lancement.
 
 **Réanalyse (`--reparse 1`).** Relit les fiches brutes déjà enregistrées, sans réseau ni Chrome, et
 recalcule JSON, statistiques et index : à utiliser quand le parser ou le calcul des statistiques change.

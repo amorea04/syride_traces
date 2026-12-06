@@ -622,7 +622,8 @@ def process_pilots(path: str, pilots: list, scroll: int = -1, do_scrape: bool = 
 
         queue = [] if reparse else flights_db.get_global_queue(
             conn, pilots, fill_igc=fill_igc, tasks=tasks,
-            files_by_pilot=files_by_pilot, backfill_raw=backfill_raw)
+            files_by_pilot=files_by_pilot, backfill_raw=backfill_raw,
+            raw_backfill_since_year=params.RATTRAPAGE_BRUTE_DEPUIS_ANNEE)
 
         if reparse:
             pass

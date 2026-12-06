@@ -67,6 +67,14 @@ FICHIERS_PAR_PILOTE = {"AdrienM": ("gpx", "igc")}
 # tôt si Syride affiche une limite.
 MAX_SHEETS_PAR_LANCEMENT = 50
 
+# Rattrapage des fiches brutes des vols déjà en stock (--backfill-raw 1). Un vol qui a déjà ses
+# informations n'est revisité pour sa seule fiche brute que s'il n'a pas de GPX, ou s'il date
+# de cette année ou après (date de la page liste). Les vols plus anciens avec GPX gardent les
+# statistiques du GPX : la fiche brute n'y ajouterait que vario_min, hauteur_sol_max et
+# heure_plafond. None = rattraper tous les vols. Les fiches lues pour une autre raison
+# (informations manquantes, nouveaux vols) enregistrent toujours leur fiche brute.
+RATTRAPAGE_BRUTE_DEPUIS_ANNEE = 2026
+
 # Dérivés (ne pas modifier : utilisés par main.py et create_global_pkl.py)
 # Pilotes scrapés par défaut (nom du dossier)
 pilots = [folder for folder, scrape in PILOTES.values() if scrape]

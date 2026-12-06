@@ -364,9 +364,18 @@ def _update_derived(conn, pilot_folder, num, folder, row, has_gpx, has_raw):
     return did_coords, did_stats
 
 
+def _year_at_least(data: dict, year) -> bool:
+    """Vrai si year est None ou si le vol (date de la page liste, jj/mm/aaaa) date de year ou
+    après. Date illisible : vrai (dans le doute, le vol reste rattrapable)."""
+    if year is None:
+        return True
+    m = re.search(r"(\d{4})", str(data.get("date") or ""))
+    return not m or int(m.group(1)) >= year
+
+
 def get_global_queue(conn: sqlite3.Connection, pilots: list, fill_igc: bool = False,
                      tasks: str = "all", files_by_pilot: dict = None,
-                     backfill_raw: bool = True) -> list:
+                     backfill_raw: bool = True, raw_backfill_since_year: int = None) -> list:
     """
     Liste, pour tous les pilotes demandés, les vols Syride à compléter (hors vols marqués
     « sans lien »). Un vol est à compléter s'il lui manque :
@@ -374,6 +383,9 @@ def get_global_queue(conn: sqlite3.Connection, pilots: list, fill_igc: bool = Fa
       - ou le fichier GPX (profils à fichiers seulement) ;
       - ou, seulement si fill_igc=True, le fichier IGC (profils à fichiers seulement) ;
       - ou la fiche brute (rattrapage, écarté si backfill_raw=False).
+
+    raw_backfill_since_year : limite le rattrapage des fiches brutes seules aux vols sans GPX
+        ou datés de cette année ou après (date de la page liste) ; None = tous les vols.
 
     files_by_pilot : {pilote: ("gpx", "igc")} = fichiers téléchargés pour ce pilote ; un pilote
         absent du dict (ou à tuple vide) n'a PAS de fichiers : on lit seulement sa fiche.
@@ -417,7 +429,8 @@ def get_global_queue(conn: sqlite3.Connection, pilots: list, fill_igc: bool = Fa
         }
         # IGC : n'est une raison de visiter la fiche qu'avec fill_igc
         igc_work = item["need_igc"] and fill_igc
-        raw_only = item["need_raw"] and raw_backfill
+        raw_only = (item["need_raw"] and raw_backfill
+                    and (not has_gpx or _year_at_least(item["data"], raw_backfill_since_year)))
         if not (item["need_info"] or item["need_gpx"] or igc_work or raw_only):
             continue
         if tasks == "info" and not item["need_info"]:

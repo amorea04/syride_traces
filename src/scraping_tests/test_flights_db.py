@@ -389,6 +389,22 @@ def test_file_backfill_raw(tmp_path, conn):
     assert nums(sans) == ["50", "10"]
 
 
+def test_file_backfill_raw_depuis_annee(tmp_path, conn):
+    # Rattrapage limité : vols avec GPX seulement à partir de l'année donnée ; sans GPX, toujours.
+    make_flight(tmp_path, 1, gpx=True, plafond="300", date="12/08/2025")   # GPX ancien : écarté
+    make_flight(tmp_path, 2, gpx=True, plafond="300", date="03/01/2026")   # GPX 2026 : rattrapé
+    make_flight(tmp_path, 3, plafond="300", date="05/06/2019")             # sans GPX : rattrapé
+    make_flight(tmp_path, 4, gpx=True, date="12/08/2025")                  # infos manquantes : lu
+    flights_db.sync_pilot(conn, str(tmp_path), PILOT)
+    conn.commit()
+    fbp = {PILOT: ()}
+    limite = flights_db.get_global_queue(conn, [PILOT], files_by_pilot=fbp,
+                                         raw_backfill_since_year=2026)
+    assert nums(limite) == ["4", "3", "2"]
+    tout = flights_db.get_global_queue(conn, [PILOT], files_by_pilot=fbp)
+    assert nums(tout) == ["4", "3", "2", "1"]
+
+
 def test_file_modes_et_no_link(tmp_path, conn):
     build_queue_fixture(tmp_path, conn)
     fbp = {PILOT: ("gpx",)}
