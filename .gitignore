@@ -55,6 +55,8 @@ web/audits/captures/
 src/rapport/outils/out/
 *_rapport_vol_*.html
 *_stats_vol_*.pdf
+# Notebooks d'analyse personnels : leurs sorties contiennent les vols d'autres pilotes
+src/analyse_magnac.ipynb
 
 # --- Python ----------------------------------------------------------
 __pycache__/
