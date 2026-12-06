@@ -11,8 +11,8 @@ stockage de la fiche brute.
   - Fiche : `read_flight_sheet` navigue vers la page du vol ; la page de Syride ouvre elle-même la
     fiche (autorisation d'affichage, Turnstile). Le HTML complet, qui contient la trace `fv-config`,
     est ensuite enregistré tel quel (`save_sheet_raw`, `<num>.sheet.html.gz`, écriture atomique).
-  - Fichiers : `download_trace_via_browser` (GPX / IGC), pour les seuls pilotes dont le profil
-    le prévoit (params_scrap_syride.FICHIERS_PAR_PILOTE).
+  - Fichiers : `download_trace_via_browser` (GPX / IGC), pour le seul pilote du compte Syride
+    connecté (params_scrap_syride.PILOTE_DU_COMPTE) : Syride réserve les fichiers au propriétaire.
   - Stockage : `save_flight_data` (JSON atomique), `save_list_snapshot` (5 derniers instantanés de la
     liste dans `<pilote>/_raw/`), `load_sheet_raw`.
 

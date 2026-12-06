@@ -8,7 +8,7 @@ Voir aussi le `README.md` à la racine du dépôt.
 
 | Fichier | Rôle |
 |---|---|
-| `params_scrap_syride.py` | Paramètres : chemins, liste des pilotes, profils à fichiers (`FICHIERS_PAR_PILOTE`), identifiants (via `.env`) |
+| `params_scrap_syride.py` | Paramètres : chemins, liste des pilotes, pilote du compte Syride et ses fichiers (`PILOTE_DU_COMPTE`, `FICHIERS_DU_COMPTE`), identifiants (via `.env`) |
 | `main.py` | Point d'entrée : scraping puis génération du pkl |
 | `browser_session.py` | Enchaîne les 3 phases (liste sans Chrome, puis une seule fenêtre Chrome pour les fiches) |
 | `syride_scraper.py` | Accès à Syride : liste par HTTP, connexion, fiche de vol dans Chrome, téléchargements, Cloudflare / Turnstile, stockage de la fiche brute |
@@ -33,9 +33,9 @@ Le scraping se lance depuis le dossier des scripts :
 uv run python main.py                      # les 3 phases + génération du pkl
 uv run python main.py --scrape 0           # saute la phase 1 : complète les vols déjà sur le disque
 uv run python main.py --dry-run 1          # simulation : la liste est lue, rien n'est écrit, ni Chrome ni pkl
-uv run python main.py --max-sheets 45      # s'arrête après 45 fiches (défaut 40 : Syride en limite le nombre par jour ; 0 = sans plafond)
-uv run python main.py --files gpx,igc      # fichiers téléchargés pour tous les pilotes de l'exécution (défaut : auto)
-uv run python main.py --fill-igc 1         # complète aussi l'IGC des vols qui ont déjà leur GPX (1 fiche par vol)
+uv run python main.py --max-sheets 45      # s'arrête après 45 fiches (défaut : MAX_SHEETS_PAR_LANCEMENT ; 0 = sans plafond)
+uv run python main.py --files gpx          # fichiers téléchargés pour le pilote du compte (défaut : auto ; none = aucun)
+uv run python main.py --fill-igc 1         # complète aussi l'IGC des vols du pilote du compte qui ont déjà leur GPX (1 fiche par vol)
 uv run python main.py --backfill-raw 0     # ne consacre pas de fiche au rattrapage des fiches brutes
 uv run python main.py --reparse 1          # réanalyse hors ligne des fiches brutes (ni réseau ni Chrome), puis pkl
 uv run python main.py --pilots AdrienM,j2f # pilotes précis (sinon : params.pilots)
@@ -43,7 +43,7 @@ uv run python main.py --pkl 0              # sans regénérer le pkl
 uv run python main.py --publish 1          # scraping, pkl, puis publication de la webapp
 ```
 
-`--scroll` est accepté mais n'a plus d'effet (la liste n'est plus lue par défilement).
+`uv run python main.py --help` liste toutes les options (interrupteurs à 0 / 1).
 
 ### Les 3 phases
 
@@ -71,11 +71,12 @@ uv run python main.py --publish 1          # scraping, pkl, puis publication de 
    manque que des fichiers n'est alors pas lu (la fiche ne lui apporterait rien).
 3. **Index** : mise à jour de `flights.db`, puis génération du pkl.
 
-**Profils à fichiers.** GPX et IGC ne sont téléchargés que pour les pilotes de
-`params_scrap_syride.FICHIERS_PAR_PILOTE` (AdrienM : `gpx` et `igc`), dans la même visite de fiche
-(les liens expirent en quelques minutes). Pour les autres, la trace vient de la fiche brute et aucun
-fichier n'est téléchargé. `--files` remplace ce réglage pour l'exécution ; `--fill-igc 1` complète les
-IGC manquants des profils qui en demandent.
+**Fichiers GPX / IGC.** Syride ne propose les fichiers qu'au propriétaire du vol, connecté : seul le
+pilote du compte du `.env` (`params_scrap_syride.PILOTE_DU_COMPTE`, AdrienM) peut les télécharger,
+dans la même visite de fiche (les liens expirent en quelques minutes). `FICHIERS_DU_COMPTE` fixe
+lesquels (`gpx` et `igc`) ; `--files` le remplace pour l'exécution (`none` : aucun téléchargement, donc
+aucune connexion). Pour tous les autres pilotes, la trace vient de la fiche brute. `--fill-igc 1`
+complète les IGC manquants du pilote du compte.
 
 **Rattrapage des fiches brutes.** Les vols déjà présents sur le disque n'ont pas de fiche brute : elles
 sont rattrapées au fil des lancements, après les vols nouveaux ou incomplets, dans la limite de

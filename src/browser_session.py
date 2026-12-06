@@ -12,7 +12,7 @@ Session de scraping Syride pour tous les pilotes, en 3 phases :
                        fiche et exécute son widget Turnstile ; si un défi demande une action,
                        le script attend que l'humain le valide). La fiche brute (qui contient la
                        trace) est enregistrée tout de suite ; les GPX / IGC ne sont téléchargés
-                       que pour les pilotes dont le profil le prévoit (FICHIERS_PAR_PILOTE).
+                       que pour le pilote du compte Syride (PILOTE_DU_COMPTE).
                        Chrome n'est ouvert que s'il y a au moins une fiche à lire.
   3. INDEX           : mise à jour de la base SQLite (le pkl est généré ensuite).
 
@@ -407,11 +407,11 @@ def is_file_flight(item, files) -> bool:
 PILOT_DELAY = 1.0   # pause (s) entre deux listes de pilotes, par politesse envers Syride
 
 
-def process_pilots(path: str, pilots: list, scroll: int = -1, do_scrape: bool = True,
+def process_pilots(path: str, pilots: list, do_scrape: bool = True,
                    max_sheets=None, fill_igc: bool = False, db_path: str = None,
                    tasks: str = "all", private: bool = False,
                    dry_run: bool = False, files_by_pilot: dict = None,
-                   backfill_raw: bool = True, files_override=None,
+                   backfill_raw: bool = True,
                    transport=None, reparse: bool = False) -> dict:
     """
     Traite les pilotes en 3 phases. Chrome n'est ouvert que si la file de la phase 2 n'est
@@ -457,12 +457,11 @@ def process_pilots(path: str, pilots: list, scroll: int = -1, do_scrape: bool = 
                le script affiche seulement ce qu'il ferait. Sans `db_path`, l'index SQLite
                est lu sur une COPIE temporaire de la vraie base (supprimée à la fin) ; avec un
                `db_path` explicite, ce fichier est mis à jour : fournir une copie.
-    scroll   : OBSOLÈTE, ignoré (la liste n'est plus lue par défilement de page).
-    files_by_pilot : {pilote: ("gpx", "igc")} = fichiers téléchargés par pilote (profils,
-               voir params_scrap_syride.FICHIERS_PAR_PILOTE) ; un pilote absent n'a pas de
-               fichiers (sa fiche est lue, pas de téléchargement). None = aucun profil.
-    files_override : tuple d'extensions ; s'il est donné, il remplace les profils pour TOUS
-               les pilotes de l'exécution (ex. () = aucun fichier).
+    files_by_pilot : {pilote: ("gpx", "igc")} = fichiers téléchargés par pilote. En pratique,
+               seul le pilote du compte Syride (params_scrap_syride.PILOTE_DU_COMPTE) peut y
+               figurer : Syride réserve les fichiers au propriétaire du vol (main.effective_files).
+               Un pilote absent n'a pas de fichiers (sa fiche est lue, pas de téléchargement).
+               None = aucun téléchargement.
     backfill_raw : met aussi en file les vols à qui il ne manque que la fiche brute.
     transport : transport HTTP de la liste (défaut : syride_scraper.HttpTransport) ; fourni
                par les tests.
@@ -494,10 +493,7 @@ def process_pilots(path: str, pilots: list, scroll: int = -1, do_scrape: bool = 
         os.makedirs(path, exist_ok=True)
     conn = flights_db.connect(db_path)
 
-    if files_override is not None:
-        files_by_pilot = {p: tuple(files_override) for p in pilots}
-    else:
-        files_by_pilot = dict(files_by_pilot or {})
+    files_by_pilot = dict(files_by_pilot or {})
 
     download_dir = os.path.abspath(os.path.join(path, "_tmp_downloads"))
     if private:

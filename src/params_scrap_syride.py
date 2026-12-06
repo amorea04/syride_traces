@@ -55,11 +55,15 @@ PILOTES = {
     # "francois_s": ("Fran&ccedil;ois%20S", False),
 }
 
-# Pilotes dont on télécharge aussi les fichiers Syride (sinon : trace lue dans la fiche).
-# Valeurs possibles par pilote : ("gpx",) ou ("gpx", "igc") (le KML n'est pas téléchargé).
-# La clé est le dossier du pilote. La fiche brute (trace complète `fv-config`) est enregistrée
-# pour TOUS les pilotes ; un pilote absent d'ici n'a aucun téléchargement.
-FICHIERS_PAR_PILOTE = {"AdrienM": ("gpx", "igc")}
+# Pilote propriétaire du compte Syride du fichier .env (SYRIDE_EMAIL / SYRIDE_PASSWORD).
+# Syride ne propose les fichiers GPX / IGC qu'au propriétaire du vol, connecté : c'est donc le SEUL
+# pilote dont les fichiers peuvent être téléchargés. Pour tous les autres, la trace vient de la
+# fiche brute (trace complète `fv-config`), enregistrée pour TOUS les pilotes.
+PILOTE_DU_COMPTE = "AdrienM"
+
+# Fichiers téléchargés pour ce pilote (défaut de --files) : (), ("gpx",) ou ("gpx", "igc").
+# Le KML n'est pas téléchargé.
+FICHIERS_DU_COMPTE = ("gpx", "igc")
 
 # Nombre de fiches de vol consultées par lancement (défaut de --max-sheets). Syride en autorise
 # environ 50 par jour : 50 utilise tout le quota en un lancement. Les vols à fichiers passent
@@ -98,22 +102,6 @@ known_site_coordinates = {
 # ------------------------ Identifiants Syride ------------------------
 
 # Chargés depuis le fichier .env (SYRIDE_EMAIL, SYRIDE_PASSWORD) : ne jamais les écrire ici.
+# Compte du pilote PILOTE_DU_COMPTE ; la connexion ne sert qu'à télécharger ses fichiers.
 syride_email = os.getenv("SYRIDE_EMAIL", "")
 syride_password = os.getenv("SYRIDE_PASSWORD", "")
-
-# Plusieurs comptes Syride (ex. un compte parapente et un compte paramoteur).
-# Dans .env :
-#   SYRIDE_EMAIL=...            SYRIDE_PASSWORD=...          <- compte « default » (historique)
-#   SYRIDE_ACCOUNTS=parapente,paramoteur                     <- noms des comptes supplémentaires
-#   SYRIDE_EMAIL_PARAPENTE=...  SYRIDE_PASSWORD_PARAPENTE=...
-#   SYRIDE_EMAIL_PARAMOTEUR=... SYRIDE_PASSWORD_PARAMOTEUR=...
-# Utilisation : uv run python main.py --accounts parapente | parapente,paramoteur | all
-# {nom du compte: (email, mot de passe)}, dans l'ordre : default d'abord, puis la liste.
-syride_accounts = {}
-if syride_email:
-    syride_accounts["default"] = (syride_email, syride_password)
-for _name in [n.strip() for n in os.getenv("SYRIDE_ACCOUNTS", "").split(",") if n.strip()]:
-    _suffix = _name.upper().replace("-", "_").replace(" ", "_")
-    _email = os.getenv(f"SYRIDE_EMAIL_{_suffix}", "")
-    if _email:
-        syride_accounts[_name] = (_email, os.getenv(f"SYRIDE_PASSWORD_{_suffix}", ""))
