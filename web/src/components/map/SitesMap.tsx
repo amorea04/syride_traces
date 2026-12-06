@@ -66,7 +66,7 @@ interface PopupActions {
 }
 
 /** Contenu du popup en éléments DOM (textContent uniquement : aucun nom n'est interprété comme HTML). */
-/** Nombre de pseudos listés dans la fenêtre d'un site (comme l'infobulle de l'app Dash, mais bornée). */
+/** Nombre de pseudos listés dans la fenêtre d'un site (borné). */
 const POPUP_MAX_PILOTS = 8;
 
 function buildPopupContent(

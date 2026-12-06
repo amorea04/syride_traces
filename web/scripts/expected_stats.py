@@ -2,25 +2,19 @@
 Valeurs de référence des statistiques TypeScript (non-régression, ROADMAP_WEBAPP.md lot 2.5).
 
 Relit les fixtures `flights.*.json` (et un jeu dense, généré ici) en DataFrame au format du pkl, appelle les VRAIES
-fonctions Python (src/legacy/app_functions.py et src/rapport/report_data.py, importées, jamais recopiées) sur plusieurs
-sélections, et écrit `web/tests/fixtures/expected_stats.json`, que `web/tests/stats.regression.test.ts` compare aux
+fonctions Python sur plusieurs sélections : celles du rapport (src/rapport/report_data.py, importées, jamais recopiées)
+et, pour les chiffres clés et les agrégations du tableau de bord, la référence pandas définie ici (`reference_params`,
+`reference_grouped`), et écrit `web/tests/fixtures/expected_stats.json`, que `web/tests/stats.regression.test.ts` compare aux
 fonctions de `web/src/lib/` avec une tolérance de 1e-6.
 
 Lancement (environnement uv du dépôt) : `make expected-stats` ou `npm run gen:expected` dans web/.
-
-Deux accrocs de l'existant, contournés sans toucher aux fichiers de src/ :
-  * `legacy/app_functions.py` annote `list[str]` (Python 3.9+) : on le charge avec `from __future__ import annotations`
-    ajouté en tête du texte source ; le code exécuté est celui du fichier, sans copie. Il importe plotly (présent).
-  * `legacy/app.py` lance Dash à l'import : il n'est pas importé.
 """
 
 import datetime as dt
 import glob
 import json
 import math
-import re
 import sys
-import types
 from pathlib import Path
 
 import numpy as np
@@ -48,16 +42,88 @@ DECIMALS = 9        # la tolérance du test est 1e-6 : inutile d'écrire 17 chif
 DENSE_CASES = (0, 1, 4, 6)   # le jeu dense ne garde que quelques sélections (taille du fichier)
 
 
-def load_app_functions():
-    """Charge src/legacy/app_functions.py tel quel, avec des annotations paresseuses (héritage de Python 3.8, inoffensif)."""
-    path = SRC / "legacy" / "app_functions.py"
-    source = "from __future__ import annotations\n" + path.read_text(encoding="utf-8")
-    module = types.ModuleType("app_functions")
-    exec(compile(source, str(path), "exec"), module.__dict__)
-    return module
+# Statistiques de la fiche de vol : inconnues (vides) pour un vol « incomplet »
+FICHE_STATS = ["vitesse_moyenne", "vitesse_max", "distance_cumulee", "vario_max", "g_max", "plafond"]
+# Ordre des catégories du tableau de bord (le tri alphabétique n'aurait pas de sens)
+CATEGORY_ORDERS = {"jour_semaine": DAYS, "mois": MONTHS, "saison": ["hiver", "printemps", "été", "automne"]}
 
 
-app_functions = load_app_functions()
+def _positive(df, column):
+    """Valeurs > 0 d'une mesure (0 ou moins = valeur inconnue)."""
+    return df.loc[df[column] > 0, column]
+
+
+def _round(value, digits):
+    """Arrondi de référence ; NaN -> None."""
+    return None if pd.isna(value) else float(round(value, digits))
+
+
+def reference_params(df):
+    """Chiffres clés d'une sélection de vols (cartes du tableau de bord), arrondis comme à l'affichage."""
+    total_minutes = int(round(df["duree_vol_minutes"].sum(), 0))
+
+    def mean_max(column, digits):
+        values = _positive(df, column)
+        return {"mean": _round(values.mean(), digits), "max": _round(values.max(), digits)}
+
+    return {
+        "nbVols": int(df.shape[0]),
+        "totalMinutes": total_minutes, "hours": total_minutes // 60, "minutes": total_minutes % 60,
+        "nbSites": int(df["site"].nunique()),
+        "nbPilots": int(len(df["pilote"].unique())),
+        "speedAvg": mean_max("vitesse_moyenne", 1),
+        "speedMax": mean_max("vitesse_max", 1),
+        "duration": {"mean": float(int(round(df["duree_vol_minutes"].mean(), 0))),
+                     "max": float(int(round(df["duree_vol_minutes"].max(), 0)))},
+        "distance": mean_max("distance_cumulee", 1),
+        "ceiling": {k: (None if v is None else float(int(v)))
+                    for k, v in mean_max("plafond", 0).items()},
+        "vario": mean_max("vario_max", 1),
+        "g": mean_max("g_max", 1),
+    }
+
+
+def reference_grouped(df, var_name):
+    """Agrège les vols par `var_name` : une ligne par valeur, avec les statistiques des graphiques."""
+    df = df.copy()
+    df[FICHE_STATS] = df[FICHE_STATS].astype(float)
+    # Mesures <= 0 = valeur inconnue : ignorées dans les moyennes et max
+    df[FICHE_STATS] = df[FICHE_STATS].where(df[FICHE_STATS] > 0)
+    # Les vols incomplets comptent (nb de vols, durée...) mais pas dans les statistiques de la fiche
+    if "incomplet" in df.columns and df["incomplet"].any():
+        df.loc[df["incomplet"].astype(bool), FICHE_STATS] = np.nan
+
+    grouped = df.groupby(by=[var_name], as_index=False).agg(
+        nb_vols=(var_name, "count"),
+        nb_pilotes=("pilote", "nunique"),
+        nb_sites_visites=("site", "nunique"),
+        nb_voiles_utilisees=("voile", "nunique"),
+        moyenne_vitesse_moyenne=("vitesse_moyenne", "mean"),
+        max_vitesse_moyenne=("vitesse_moyenne", "max"),
+        moyenne_vitesse_max=("vitesse_max", "mean"),
+        max_vitesse_max=("vitesse_max", "max"),
+        moyenne_distance_cumulee=("distance_cumulee", "mean"),
+        max_distance_cumulee=("distance_cumulee", "max"),
+        cumul_duree_vol=("duree_vol_minutes", lambda x: x.sum() / 60),
+        moyenne_duree_vol=("duree_vol_minutes", "mean"),
+        max_duree_vol=("duree_vol_minutes", "max"),
+        moyenne_vario_max=("vario_max", "mean"),
+        max_vario_max=("vario_max", "max"),
+        moyenne_g_max=("g_max", "mean"),
+        max_g_max=("g_max", "max"),
+        moyenne_plafond=("plafond", "mean"),
+        max_plafond=("plafond", "max"),
+    )
+    if var_name in CATEGORY_ORDERS:
+        order = CATEGORY_ORDERS[var_name]
+        grouped = grouped.sort_values(by=var_name, key=lambda column: column.map(order.index))
+    elif var_name in ["pilote", "voile", "site"]:
+        grouped = grouped.sort_values(by=var_name, ascending=True)
+    else:
+        grouped = grouped.sort_values(by=var_name, ascending=False)
+    grouped = grouped.reset_index(drop=True)
+    grouped[var_name] = grouped[var_name].astype(str)
+    return grouped
 
 
 # ---------------------------------------------------------------------------
@@ -66,7 +132,7 @@ app_functions = load_app_functions()
 
 
 def frame_from_export(flights_obj, sites_obj):
-    """DataFrame au format du pkl (colonnes lues par app_functions.py et report_data.py)."""
+    """DataFrame au format du pkl (colonnes lues par les références ci-dessus et report_data.py)."""
     d = flights_obj["dict"]
     coords = {s["name"]: (s["lat"], s["lon"]) for s in sites_obj["sites"]}
     nan = float("nan")
@@ -145,43 +211,18 @@ def nan_to_none(text):
 
 
 # ---------------------------------------------------------------------------
-# app_functions.py
+# Tableau de bord : chiffres clés et agrégations
 # ---------------------------------------------------------------------------
 
 
-def numbers(text):
-    """Nombres d'un texte de get_flight_params ; « nan » -> None."""
-    return [None if t == "nan" else float(t) for t in re.findall(r"-?\d+(?:\.\d+)?|nan", text)]
-
-
-def mean_max(text):
-    mean, mx = numbers(text)[:2]
-    return {"mean": mean, "max": mx}
-
-
 def expected_params(df):
-    p = app_functions.get_flight_params(df)
-    h, m = (int(x) for x in re.findall(r"\d+", p["tot_heures_vol"]))
-    speeds = numbers(p["print_speed_tot"])
-    return {
-        "nbVols": int(p["nb_tot_vols"]),
-        "totalMinutes": h * 60 + m, "hours": h, "minutes": m,
-        "nbSites": int(p["nb_tot_sites"]),
-        "nbPilots": int(p["nb_tot_pilots"]),
-        "speedAvg": {"mean": speeds[0], "max": speeds[1]},
-        "speedMax": {"mean": speeds[2], "max": speeds[3]},
-        "duration": mean_max(p["mean_max_flight_duration_tot_str"]),
-        "distance": mean_max(p["mean_max_flight_distance_tot_str"]),
-        "ceiling": mean_max(p["mean_max_flight_ceiling_tot_str"]),
-        "vario": mean_max(p["mean_max_flight_vario_tot_str"]),
-        "g": mean_max(p["mean_max_flight_g_tot_str"]),
-    }
+    return reference_params(df)
 
 
 def expected_groups(df):
     out = {}
     for axis, column in AXES:
-        grouped = app_functions.create_grouped_df(df, [column])
+        grouped = reference_grouped(df, column)
         rows = []
         for rec in grouped.to_dict("records"):
             key = rec.pop(column)

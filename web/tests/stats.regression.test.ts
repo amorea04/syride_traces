@@ -1,12 +1,12 @@
 /**
  * Non-régression croisée : les statistiques TypeScript (`src/lib/`) doivent donner les mêmes valeurs que les
- * fonctions Python d'origine (app_functions.py et rapport/report_data.py) sur les mêmes vols.
+ * références Python (scripts/expected_stats.py et rapport/report_data.py) sur les mêmes vols.
  * Les valeurs attendues viennent de `tests/fixtures/expected_stats.json`, produit par `scripts/expected_stats.py`
  * (`make expected-stats`) ; tolérance 1e-6.
  *
  * Écarts volontaires, voir les en-têtes de `stats.ts`, `records.ts` et `metrics.ts` :
  *   - `highlights.bestDay` : `n` et `sites` corrigés côté attendu (`nPython` garde la valeur brute) ;
- *   - mesures <= 0 : ignorées des deux côtés (`null` dans l'export, masquées dans `create_grouped_df`).
+ *   - mesures <= 0 : ignorées des deux côtés (`null` dans l'export, masquées dans `reference_grouped`).
  */
 
 import { readFileSync, readdirSync } from 'node:fs';
@@ -147,11 +147,11 @@ for (const ds of expected.datasets) {
       const sel = select(flights, c.filter);
       const ind = c.indicators as Record<string, unknown>;
 
-      it('get_flight_params', () => {
+      it('reference_params', () => {
         expect(diff(getFlightParams(sel), c.params, 'params')).toEqual([]);
       });
 
-      it.each(AXIS_IDS)('create_grouped_df, axe %s', (axis) => {
+      it.each(AXIS_IDS)('reference_grouped, axe %s', (axis) => {
         const rows = groupFlights(sel, axis);
         const wanted = c.groups[axis];
         expect(rows.map((r) => r.key).sort()).toEqual(wanted.map((r) => r.key).sort());

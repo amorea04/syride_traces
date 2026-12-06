@@ -1,5 +1,5 @@
 """
-Package de génération de rapports (PDF amélioré + HTML interactif).
+Package du rapport annuel HTML interactif d'un pilote.
 
 Modules :
 - report_data   : préparation des données (filtre pilote/année, indicateurs)

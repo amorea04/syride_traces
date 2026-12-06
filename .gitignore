@@ -10,7 +10,6 @@
 !/.env.template
 !/src/
 # Fichiers de référence / corrections maintenus à la main
-!/name_corrections.json
 !/uniformisation.json
 !/sites_coordinates.json
 # Refonte webapp (ROADMAP_WEBAPP.md)
@@ -33,7 +32,6 @@ web/public/data/
 web/.wrangler/
 web/playwright-report/
 web/test-results/
-web/design/captures/
 # Rapports Lighthouse : mesurés sur les vraies données (noms, vols), jamais commités. Synthèse chiffrée : web/audits/PHASE6.md.
 web/audits/lighthouse/
 # Captures responsive (npm run captures, ~15 Mo) : régénérables, gardées en local.

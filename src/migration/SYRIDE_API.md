@@ -212,7 +212,7 @@ La trace de `fv-config` est à 1 Hz : 3 971 points pour 66 min, contre 2 331 dan
 Le constat « l'accès est enregistré malgré `turnstile_required` » est un défaut du contrôle de Syride.
 **Le code de production ne doit jamais s'en servir** : après une réponse `turnstile_required`, on ne tente pas
 `ficheVol.php` ; on passe par la page du vol dans Chrome, où le widget Turnstile de Syride s'exécute normalement et où
-l'humain le valide si besoin (voir `MIGRATION_SCRAPING.md`, scène 9).
+l'humain le valide si besoin.
 
 ## 10. Contrôle du 24/11/2026 : existe-t-il un endpoint JSON pour la fiche ou la trace ?
 

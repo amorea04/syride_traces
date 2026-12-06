@@ -27,7 +27,7 @@ jobs:
       - name: pytest (comme make test-py)
         working-directory: src
         # --no-sync : garder l'environnement minimal (base + dev) installé ci-dessus
-        run: uv run --no-sync python -m pytest web_export/tests scraping_tests -q -p no:cacheprovider -p no:dash
+        run: uv run --no-sync python -m pytest web_export/tests scraping_tests -q -p no:cacheprovider
 
   web:
     name: Tests web

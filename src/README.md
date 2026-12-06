@@ -19,10 +19,7 @@ Voir aussi le `README.md` à la racine du dépôt.
 | `create_global_pkl.py` | Génère `global_flights_data.pkl` |
 | `export_web.py`, `web_export/` | Export des données de la webapp vers `web/public/data/` |
 | `publish.py` | Export, build, contrôles et déploiement de la webapp sur Cloudflare Pages |
-| `migration/` | Plan, contrat de l'API Syride (`SYRIDE_API.md`), recette et validation de la migration du scraping |
-| `legacy/` | Ancienne application Dash (archivée, voir `legacy/README.md`) |
-| `report_functions.py` | Rapport PDF annuel d'un pilote (à remettre en état, voir plus bas) |
-| `fix_truncated_names.py` | Outil ponctuel : répare les anciens noms de voiles/instruments tronqués |
+| `migration/` | Contrat de l'API Syride (`SYRIDE_API.md`), anonymisation des captures en fixtures, comparaison de deux pkl ou de deux exports web |
 | `debug_flight_page.py` | Outil de diagnostic : lit une fiche et capture les requêtes réseau |
 
 ## Utilisation
@@ -124,22 +121,4 @@ restent dans le JSON sans ajouter de colonne au pkl.
 
 ## Fichiers générés, à ne pas versionner
 
-`.env` (identifiants), `flights.db`, `_chrome_profile/`, `_tmp_downloads/`, `_backup_json_noms/`,
-`name_corrections.json`, `__pycache__/`.
-
-## Réparer les noms tronqués (ponctuel)
-
-L'ancienne extraction coupait la dernière lettre des voiles/instruments sans parenthèse
-(`Evolutio`). Pour réparer les anciens JSON :
-
-```bash
-uv run python fix_truncated_names.py --scan     # liste les valeurs, écrit name_corrections.json
-# renseigner "remplacer_par" dans name_corrections.json
-uv run python fix_truncated_names.py --apply    # applique, avec sauvegarde dans _backup_json_noms/
-```
-
-## Rapport PDF
-
-`report_functions.generate_pdf_report` lit les colonnes `flight_url` et `heure_decolage`, que le
-pipeline ne produit pas : il ne fonctionne pas avec le pkl actuel. Aucun script ne l'appelle dans ce
-dossier.
+`.env` (identifiants), `flights.db`, `_chrome_profile/`, `_tmp_downloads/`, `__pycache__/`.

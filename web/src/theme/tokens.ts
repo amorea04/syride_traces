@@ -1,5 +1,5 @@
 /**
- * Jetons de design, palette « B · Encre » (source : web/design/tokens-B.json, recopiée sans transformation).
+ * Jetons de design, palette « B · Encre ».
  * Une couleur = un sens : p = parapente (vermillon), m = paramoteur (azur), b = les deux,
  * gold = records et nouveautés uniquement, y0..y2 = années comparées (doublées d’un motif).
  */

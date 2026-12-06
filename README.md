@@ -54,7 +54,6 @@ le pkl), `--skip-install` (sans `npm ci`), `--skip-smoke`, `--skip-links` (hors 
 
 Plus de détails : [`src/README.md`](src/README.md) (scraping), [`web/README.md`](web/README.md) (webapp),
 [`src/rapport/`](src/rapport/) (rapport HTML annuel pilote × année), [`ROADMAP_WEBAPP.md`](ROADMAP_WEBAPP.md).
-L'ancienne webapp Dash est archivée dans [`src/legacy/`](src/legacy/).
 
 ## Dépannage
 

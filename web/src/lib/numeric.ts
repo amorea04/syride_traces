@@ -3,7 +3,7 @@
 /** Valeur numérique ou absente (mesure inconnue exportée en `null`). */
 export type Maybe = number | null | undefined;
 
-/** Valeurs strictement positives, comme `_positive` du rapport et `get_flight_params`. */
+/** Valeurs strictement positives, comme `_positive` du rapport et `reference_params`. */
 export function positives(values: readonly Maybe[]): number[] {
   const out: number[] = [];
   for (const v of values) if (v !== null && v !== undefined && v > 0) out.push(v);
@@ -103,7 +103,7 @@ function rint(x: number): number {
 }
 
 /**
- * Arrondi de `round(valeur, n)` appliqué à un résultat pandas (`np.float64`), comme dans `get_flight_params` :
+ * Arrondi de `round(valeur, n)` appliqué à un résultat pandas (`np.float64`), comme dans `reference_params` :
  * numpy calcule `rint(x * 10^n) / 10^n`, au pair en cas d'égalité. `round(64.55, 1)` donne 64,6, là où le
  * `round` d'un `float` Python (valeur exacte du flottant : 64,5499…) donnerait 64,5, et `toFixed` 64,5.
  */

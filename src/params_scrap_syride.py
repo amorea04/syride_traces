@@ -1,7 +1,7 @@
 """
 Fichier de paramètres du projet.
 
-Utilisé par : main.py, browser_session.py, create_global_pkl.py, fix_truncated_names.py, app.py
+Utilisé par : main.py, browser_session.py, create_global_pkl.py, export_web.py, publish.py, rapport/
 """
 
 import os
@@ -15,12 +15,8 @@ load_dotenv()
 # Dossier racine : un sous-dossier par pilote, contenant traces/<numéro>/<numéro>.json|gpx|igc
 main_path = "/Users/Adrien/Documents/paramoteur/syride/analyze_traces/syride_traces/"
 
-# pkl utilisé par l'application (en local, puis en ligne sur PythonAnywhere)
+# pkl de tous les vols (lu par l'export web et le rapport HTML)
 pkl_path = os.path.join(main_path, "global_flights_data.pkl")
-pkl_path_online = "/home/amoreau/mysite/docs/global_flights_data.pkl"
-
-# 1 = application déployée en ligne, 0 = en local
-online = 0
 
 # ------------------------ Pilotes ------------------------
 

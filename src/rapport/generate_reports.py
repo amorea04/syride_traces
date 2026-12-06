@@ -2,29 +2,19 @@
 generate_reports.py
 ===================
 
-Point d'entrée en ligne de commande pour générer les rapports :
-  - PDF amélioré (via report_functions.generate_pdf_report)
-  - HTML interactif et autonome (via rapport.report_html)
+Point d'entrée en ligne de commande du rapport annuel HTML d'un pilote (rapport.report_html) :
+un fichier HTML interactif et autonome.
 
-Exemples d'utilisation :
+Exemples d'utilisation (depuis src/) :
 
-  # Rapport HTML uniquement
-  python generate_reports.py --pilot AdrienM --year 2025 --format html
+  # Rapport d'une année, comparaison automatique avec les 2 années précédentes
+  uv run python rapport/generate_reports.py --pilot AdrienM --year 2025
 
-  # Rapport PDF uniquement
-  python generate_reports.py --pilot AdrienM --year 2025 --format pdf
-
-  # Les deux (PDF + HTML)
-  python generate_reports.py --pilot AdrienM --year 2025 --format all
-
-  # Avec comparaison automatique des 2 années précédentes
-  python generate_reports.py --pilot AdrienM --year 2025 --format html --compare
-
-  # Comparaison avec des années spécifiques
-  python generate_reports.py --pilot AdrienM --year 2025 --format html --compare 2023 2024
+  # Comparaison avec des années choisies
+  uv run python rapport/generate_reports.py --pilot AdrienM --year 2025 --compare 2023 2024
 
   # Choisir le dossier de sortie
-  python generate_reports.py --pilot AdrienM --year 2025 --format all --output ./rapports/
+  uv run python rapport/generate_reports.py --pilot AdrienM --year 2025 --output ./rapports/
 """
 
 from __future__ import annotations
@@ -41,13 +31,7 @@ if str(SRC_DIR) not in sys.path:
 
 import params_scrap_syride as params
 import pickle
-from rapport.report_data import prepare_report_df, compute_report
 from rapport.report_html import build_report
-
-try:
-    from report_functions import generate_pdf_report
-except ImportError:
-    generate_pdf_report = None  # type: ignore
 
 
 def load_flights(pkl_path: str) -> "pd.DataFrame":
@@ -77,7 +61,7 @@ def get_previous_years(df: "pd.DataFrame", pilot: str, year: int, max_count: int
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Générer des rapports de vol (PDF et/ou HTML) pour un pilote."
+        description="Générer le rapport annuel HTML d'un pilote."
     )
     parser.add_argument(
         "--pilot", "-p",
@@ -89,12 +73,6 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=int,
         required=True,
         help="Année du rapport (ex: 2025).",
-    )
-    parser.add_argument(
-        "--format", "-f",
-        choices=["pdf", "html", "all"],
-        default="all",
-        help="Format de sortie (pdf, html, all). Défaut: all.",
     )
     parser.add_argument(
         "--output", "-o",
@@ -109,14 +87,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Années précédentes à comparer (max 2). Si omis, détection automatique.",
     )
     parser.add_argument(
-        "--logo",
-        default=None,
-        help="Chemin vers le logo à inclure dans le rapport HTML.",
-    )
-    parser.add_argument(
         "--textes",
         default=str(SRC_DIR / "rapport" / "report_textes.md"),
-        help="Chemin vers le fichier de textes éditables (HTML uniquement).",
+        help="Chemin vers le fichier de textes éditables du rapport.",
     )
     return parser.parse_args(argv)
 
@@ -134,7 +107,6 @@ def main(argv: list[str] | None = None) -> int:
 
     # Charger les données une seule fois
     print(f"Chargement des données depuis {pkl_path} ...")
-    import pandas as pd
     df = load_flights(pkl_path)
 
     # Vérifier que le pilote existe
@@ -146,7 +118,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # Déterminer les années de comparaison
     compare_years = args.compare
-    if compare_years is None and args.format in ("html", "all"):
+    if compare_years is None:
         compare_years = get_previous_years(df, args.pilot, args.year, max_count=2)
     if compare_years:
         compare_years = compare_years[:2]
@@ -154,56 +126,22 @@ def main(argv: list[str] | None = None) -> int:
     else:
         compare_years = []
 
-    logo_path = args.logo or str(SRC_DIR / "logo0.jpg")
-
-    ok = True
-
-    # --- PDF ---
-    if args.format in ("pdf", "all"):
-        if generate_pdf_report is None:
-            print("ERREUR : report_functions.generate_pdf_report est indisponible.")
-            ok = False
-        else:
-            pdf_name = f"{args.pilot}_stats_vol_{args.year}.pdf"
-            pdf_path = output_dir / pdf_name
-            print(f"Génération du PDF : {pdf_path} ...")
-            try:
-                generate_pdf_report(
-                    df=df,
-                    pilot=args.pilot,
-                    year=args.year,
-                    folder_name=str(output_dir) + "/",
-                )
-                print(f"  ✓ PDF généré : {pdf_path}")
-            except Exception as exc:  # noqa: BLE001
-                print(f"  ✗ Erreur lors de la génération PDF : {exc}")
-                ok = False
-
-    # --- HTML ---
-    if args.format in ("html", "all"):
-        html_name = f"{args.pilot}_rapport_vol_{args.year}.html"
-        html_path = output_dir / html_name
-        print(f"Génération du HTML : {html_path} ...")
-        try:
-            build_report(
-                df=df,
-                pilot=args.pilot,
-                year=args.year,
-                output=str(html_path),
-                compare_years=compare_years if compare_years else "auto",
-                texts_path=args.textes,
-            )
-            print(f"  ✓ HTML généré : {html_path}")
-        except Exception as exc:  # noqa: BLE001
-            print(f"  ✗ Erreur lors de la génération HTML : {exc}")
-            ok = False
-
-    if ok:
-        print("\nTous les rapports ont été générés avec succès.")
-        return 0
-    else:
-        print("\nCertains rapports n'ont pas pu être générés.")
+    html_path = output_dir / f"{args.pilot}_rapport_vol_{args.year}.html"
+    print(f"Génération du HTML : {html_path} ...")
+    try:
+        build_report(
+            df=df,
+            pilot=args.pilot,
+            year=args.year,
+            output=str(html_path),
+            compare_years=compare_years if compare_years else "auto",
+            texts_path=args.textes,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"  ✗ Erreur lors de la génération HTML : {exc}")
         return 1
+    print(f"  ✓ HTML généré : {html_path}")
+    return 0
 
 
 if __name__ == "__main__":

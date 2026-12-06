@@ -1,10 +1,11 @@
 /**
- * Portage de `get_flight_params` et `create_grouped_df` (src/legacy/app_functions.py).
+ * Chiffres clés et agrégations du tableau de bord ; référence Python : `reference_params` et `reference_grouped`
+ * (scripts/expected_stats.py).
  *
  * Écarts assumés avec le Python (documentés, testés dans tests/stats.regression.test.ts) :
  *   - `nbSites` ne compte pas les vols sans site (corrigé aussi côté Python, `nunique()`).
- *   - `get_flight_params` ne retire pas les mesures de fiche des vols incomplets, contrairement à
- *     `create_grouped_df`. Dans le pkl elles sont vides pour ces vols : sans effet sur les vraies données. Le port
+ *   - `reference_params` ne retire pas les mesures de fiche des vols incomplets, contrairement à
+ *     `reference_grouped`. Dans le pkl elles sont vides pour ces vols : sans effet sur les vraies données. Le port
  *     garde les deux comportements (ici : on prend les valeurs exportées telles quelles).
  *   - Les nombres sont rendus arrondis comme le Python (`round` sur un résultat pandas : voir `numpyRound`), sans
  *     mise en texte.
@@ -32,7 +33,7 @@ export interface MeanMax {
   max: number | null;
 }
 
-/** Chiffres clés d'un ensemble de vols : valeurs de `get_flight_params`, sans la mise en texte. */
+/** Chiffres clés d'un ensemble de vols : valeurs de `reference_params`, sans la mise en texte. */
 export interface FlightParams {
   nbVols: number;
   /** Total des durées en minutes, arrondi à l'entier. */
@@ -67,7 +68,7 @@ function meanMax(flights: readonly Flight[], pick: (f: Flight) => number | null,
   return { mean: rounded(meanPositive(values), digits), max: rounded(maxPositive(values), digits) };
 }
 
-/** Port de `get_flight_params`. */
+/** Port de `reference_params`. */
 export function getFlightParams(flights: readonly Flight[]): FlightParams {
   const durations = present(flights.map((f) => f.durationMin));
   const totalMinutes = numpyRound(sum(durations), 0);
@@ -200,7 +201,7 @@ export const AXES: Readonly<Record<AxisId, AxisDef>> = {
   },
 };
 
-/** Une ligne de `create_grouped_df` : la catégorie et les 19 statistiques. */
+/** Une ligne de `reference_grouped` : la catégorie et les 19 statistiques. */
 export interface GroupRow {
   /** Valeur de l'axe, comme dans le Python (« fevrier », « 2024 », « 8 »). */
   key: string;
@@ -228,7 +229,7 @@ export function computeMetrics(flights: readonly Flight[]): Record<MetricId, num
 }
 
 /**
- * Port de `create_grouped_df` : une ligne par valeur de l'axe, triée comme le Python (catégories dans leur ordre
+ * Port de `reference_grouped` : une ligne par valeur de l'axe, triée comme le Python (catégories dans leur ordre
  * naturel ; pilote, voile, site par ordre alphabétique ; année décroissante ; heure croissante).
  */
 export function groupFlights(flights: readonly Flight[], axisId: AxisId): GroupRow[] {
