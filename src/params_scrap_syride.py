@@ -75,6 +75,13 @@ MAX_SHEETS_PAR_LANCEMENT = 50
 # (informations manquantes, nouveaux vols) enregistrent toujours leur fiche brute.
 RATTRAPAGE_BRUTE_DEPUIS_ANNEE = 2026
 
+# Vols écartés à la main : numéros de trace (ex. "3350686") que le script ne cherche plus à
+# compléter (aucune fiche consultée, aucun fichier téléchargé). Le vol reste sur le disque et
+# dans les rapports. Inutile pour un vol supprimé de Syride : il est repéré tout seul (« absent »).
+VOLS_IGNORES = [
+    # "3350686",
+]
+
 # Dérivés (ne pas modifier : utilisés par main.py et create_global_pkl.py)
 # Pilotes scrapés par défaut (nom du dossier)
 pilots = [folder for folder, scrape in PILOTES.values() if scrape]

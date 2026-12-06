@@ -375,14 +375,20 @@ def _year_at_least(data: dict, year) -> bool:
 
 def get_global_queue(conn: sqlite3.Connection, pilots: list, fill_igc: bool = False,
                      tasks: str = "all", files_by_pilot: dict = None,
-                     backfill_raw: bool = True, raw_backfill_since_year: int = None) -> list:
+                     backfill_raw: bool = True, raw_backfill_since_year: int = None,
+                     ignored_nums=()) -> list:
     """
     Liste, pour tous les pilotes demandés, les vols Syride à compléter (hors vols marqués
-    « sans lien »). Un vol est à compléter s'il lui manque :
+    « sans lien » et hors vols disparus de Syride : syride_status = absent, posé par la phase 1
+    seulement sur une liste complète ; leur fiche n'existe plus, ils restent en base tels quels
+    et reviennent en file s'ils réapparaissent). Un vol est à compléter s'il lui manque :
       - les informations de la fiche (statistiques) ;
       - ou le fichier GPX (profils à fichiers seulement) ;
       - ou, seulement si fill_igc=True, le fichier IGC (profils à fichiers seulement) ;
       - ou la fiche brute (rattrapage, écarté si backfill_raw=False).
+
+    ignored_nums : numéros de trace écartés à la main (params_scrap_syride.VOLS_IGNORES), jamais
+        mis en file ; texte ou entier.
 
     raw_backfill_since_year : limite le rattrapage des fiches brutes seules aux vols sans GPX
         ou datés de cette année ou après (date de la page liste) ; None = tous les vols.
@@ -407,12 +413,16 @@ def get_global_queue(conn: sqlite3.Connection, pilots: list, fill_igc: bool = Fa
     marks = ",".join("?" for _ in pilots)
     rows = conn.execute(
         f"SELECT pilot, num, data_json, has_gpx, has_igc, has_sheet, has_sheet_raw FROM flights "
-        f"WHERE pilot IN ({marks}) AND is_syride=1 AND no_link=0",
+        f"WHERE pilot IN ({marks}) AND is_syride=1 AND no_link=0 "
+        f"AND COALESCE(syride_status, '') != 'absent'",
         list(pilots),
     ).fetchall()
 
+    ignored = {str(n).strip() for n in ignored_nums or ()}
     queue = []
     for pilot, num, data_json, has_gpx, has_igc, has_sheet, has_raw in rows:
+        if num in ignored:
+            continue
         if files_by_pilot is None:
             wants_gpx, wants_igc, raw_backfill = True, True, False
         else:
